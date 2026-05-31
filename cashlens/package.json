@@ -13,15 +13,18 @@
     "@ai-sdk/anthropic": "^3.0.81",
     "@ai-sdk/openai": "^3.0.67",
     "@anthropic-ai/sdk": "^0.100.1",
+    "@clerk/clerk-react": "^5.61.8",
     "@types/papaparse": "^5.5.2",
     "ai": "^6.0.193",
     "convex": "^1.39.1",
+    "geist": "^1.7.1",
     "lucide-react": "^1.17.0",
     "papaparse": "^5.5.3",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "react-router-dom": "^7.16.0",
     "recharts": "^3.8.1",
+    "stripe": "^22.2.0",
     "unpdf": "^1.6.2"
   },
   "devDependencies": {

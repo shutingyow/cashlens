@@ -27,7 +27,7 @@ function DeltaTooltip({ active, payload, label }: { active?: boolean; payload?: 
   if (!active || !payload?.length) return null;
   const balance = payload.find((p) => p.dataKey === "balance");
   return (
-    <div className="bg-[#0f2044] text-white px-3 py-2 rounded-xl shadow-lg text-sm">
+    <div className="bg-[#1e293b] text-white px-3 py-2 rounded-xl shadow-lg text-sm">
       <p className="font-medium mb-0.5">{label}</p>
       {balance && <p className="tabular-nums">{formatSGD(balance.value)}</p>}
     </div>
@@ -42,7 +42,7 @@ export default function ImpactPreview({ onConfirm, onBack }: Props) {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-16">
-        <div className="w-8 h-8 border-2 border-[#0f2044] border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-2 border-[#1e293b] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -138,7 +138,7 @@ export default function ImpactPreview({ onConfirm, onBack }: Props) {
       <div className="flex flex-col gap-2.5">
         <button
           onClick={onConfirm}
-          className="w-full py-3 bg-[#0f2044] text-white rounded-xl text-sm font-semibold"
+          className="w-full py-3 bg-[#1e293b] text-white rounded-xl text-sm font-semibold"
         >
           Confirm — update my forecast
         </button>

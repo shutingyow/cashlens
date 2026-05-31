@@ -292,7 +292,7 @@ export default function Breakdown() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="w-8 h-8 border-2 border-[#0f2044] border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-2 border-[#1e293b] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -325,7 +325,7 @@ export default function Breakdown() {
                       ? "bg-red-500 text-white shadow-md"
                       : isWarning
                       ? "bg-amber-400 text-white shadow-md"
-                      : "bg-[#0f2044] text-white shadow-md"
+                      : "bg-[#1e293b] text-white shadow-md"
                     : isBreach
                     ? "bg-red-50 text-red-500 border border-red-200"
                     : isWarning

@@ -164,7 +164,7 @@ export default function ColumnMappingStep({ uploadId, headers, previewRows, head
                   <select
                     value={field}
                     onChange={(e) => setField(col, e.target.value)}
-                    className="appearance-none text-xs font-medium bg-slate-100 text-slate-700 pl-2.5 pr-7 py-1.5 rounded-lg border-0 focus:outline-none focus:ring-2 focus:ring-[#0f2044]"
+                    className="appearance-none text-xs font-medium bg-slate-100 text-slate-700 pl-2.5 pr-7 py-1.5 rounded-lg border-0 focus:outline-none focus:ring-2 focus:ring-[#1e293b]"
                   >
                     {TARGET_FIELDS.map((f) => (
                       <option key={f.value} value={f.value}>{f.label}</option>
@@ -202,7 +202,7 @@ export default function ColumnMappingStep({ uploadId, headers, previewRows, head
               value={opt.value}
               checked={amountFormat === opt.value}
               onChange={() => setAmountFormat(opt.value as AmountFormat)}
-              className="mt-0.5 accent-[#0f2044]"
+              className="mt-0.5 accent-[#1e293b]"
             />
             <span className="text-sm text-slate-600">{opt.label}</span>
           </label>
@@ -221,7 +221,7 @@ export default function ColumnMappingStep({ uploadId, headers, previewRows, head
                 value={fmt}
                 checked={dateFormat === fmt}
                 onChange={() => setDateFormat(fmt)}
-                className="accent-[#0f2044]"
+                className="accent-[#1e293b]"
               />
               <span className="text-sm text-slate-600">{fmt}</span>
             </div>
@@ -240,7 +240,7 @@ export default function ColumnMappingStep({ uploadId, headers, previewRows, head
           type="checkbox"
           checked={saveMapping}
           onChange={(e) => setSaveMapping(e.target.checked)}
-          className="accent-[#0f2044] w-4 h-4"
+          className="accent-[#1e293b] w-4 h-4"
         />
         <span className="text-sm text-slate-600">Remember this mapping for future imports</span>
       </label>
@@ -248,7 +248,7 @@ export default function ColumnMappingStep({ uploadId, headers, previewRows, head
       <button
         disabled={!isValid || submitting}
         onClick={handleConfirm}
-        className="w-full py-3 bg-[#0f2044] text-white rounded-xl text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
+        className="w-full py-3 bg-[#1e293b] text-white rounded-xl text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
       >
         {submitting ? "Processing…" : "Confirm mapping & extract transactions"}
       </button>

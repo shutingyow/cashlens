@@ -86,7 +86,7 @@ export default function ManualEntryForm({ onDone }: Props) {
               type === t
                 ? t === "inflow"
                   ? "bg-emerald-500 text-white"
-                  : "bg-[#0f2044] text-white"
+                  : "bg-[#1e293b] text-white"
                 : "bg-slate-100 text-slate-500"
             }`}
           >
@@ -98,7 +98,7 @@ export default function ManualEntryForm({ onDone }: Props) {
       {/* Amount */}
       <div>
         <label className="text-xs font-semibold uppercase tracking-widest text-slate-400 block mb-1.5">Amount (SGD)</label>
-        <div className="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2.5 focus-within:border-[#0f2044] transition-colors">
+        <div className="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2.5 focus-within:border-[#1e293b] transition-colors">
           <span className="text-slate-400 text-sm font-medium">SGD</span>
           <input
             type="number"
@@ -121,7 +121,7 @@ export default function ManualEntryForm({ onDone }: Props) {
           placeholder="e.g. Apex Electronics overdue invoice"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-[#0f2044] transition-colors"
+          className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-[#1e293b] transition-colors"
           required
         />
       </div>
@@ -136,7 +136,7 @@ export default function ManualEntryForm({ onDone }: Props) {
           placeholder="Company or person name"
           value={counterparty}
           onChange={(e) => setCounterparty(e.target.value)}
-          className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-[#0f2044] transition-colors"
+          className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-[#1e293b] transition-colors"
         />
       </div>
 
@@ -146,7 +146,7 @@ export default function ManualEntryForm({ onDone }: Props) {
         <select
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-[#0f2044] transition-colors"
+          className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-[#1e293b] transition-colors"
         >
           {filteredCategories.map((c) => (
             <option key={c.value} value={c.value}>{c.label}</option>
@@ -167,7 +167,7 @@ export default function ManualEntryForm({ onDone }: Props) {
               onClick={() => setWeekNumber(w)}
               className={`w-9 h-9 rounded-lg text-xs font-semibold transition-colors ${
                 weekNumber === w
-                  ? "bg-[#0f2044] text-white"
+                  ? "bg-[#1e293b] text-white"
                   : "bg-slate-100 text-slate-500 hover:bg-slate-200"
               }`}
             >
@@ -181,7 +181,7 @@ export default function ManualEntryForm({ onDone }: Props) {
       <button
         type="submit"
         disabled={!isValid || submitting}
-        className="w-full py-3 bg-[#0f2044] text-white rounded-xl text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+        className="w-full py-3 bg-[#1e293b] text-white rounded-xl text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
       >
         {submitting ? "Saving…" : "Add to forecast"}
       </button>

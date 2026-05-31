@@ -61,7 +61,7 @@ function MiniForecaStChart({
           const isBreach = w.closingBalance < threshold;
           const isWarning = !isBreach && w.closingBalance < threshold * 1.3;
           const isBreachWeek = w.weekNumber === breachWeek;
-          const color = isBreach ? "#ef4444" : isWarning ? "#f59e0b" : "#10b981";
+          const color = isBreach ? "#ef4444" : isWarning ? "#f59e0b" : "#60a5fa";
 
           return (
             <button
@@ -143,7 +143,7 @@ export default function AlertDetail() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="w-8 h-8 border-2 border-[#0f2044] border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-2 border-[#1e293b] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -160,7 +160,7 @@ export default function AlertDetail() {
         </p>
         <button
           onClick={() => navigate("/")}
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0f2044] text-white rounded-xl text-sm font-medium"
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#1e293b] text-white rounded-xl text-sm font-medium"
         >
           <ChevronLeft size={16} />
           Back to Dashboard
@@ -357,7 +357,7 @@ export default function AlertDetail() {
               <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">If needed: Draw on credit</p>
               <button
                 onClick={() => navigate("/facilities")}
-                className="text-xs text-[#0f2044] font-medium flex items-center gap-1"
+                className="text-xs text-[#1e293b] font-medium flex items-center gap-1"
               >
                 All facilities <ArrowRight size={11} />
               </button>
@@ -397,7 +397,7 @@ export default function AlertDetail() {
       <div className="flex flex-col sm:flex-row gap-3 pt-1">
         <button
           onClick={handleDismiss}
-          className="flex-1 py-3 px-5 bg-[#0f2044] text-white rounded-xl text-sm font-semibold transition-colors hover:bg-[#1a3360]"
+          className="flex-1 py-3 px-5 bg-[#1e293b] text-white rounded-xl text-sm font-semibold transition-colors hover:bg-[#334155]"
         >
           Acknowledge & Dismiss
         </button>

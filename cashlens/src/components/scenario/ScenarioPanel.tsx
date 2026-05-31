@@ -127,7 +127,7 @@ export default function ScenarioPanel({
         <div className="flex-1 overflow-y-auto">
           {/* Impact summary — shown when there are adjustments */}
           {impact && adjustments.length > 0 && (
-            <div className="mx-5 mt-4 bg-[#0f2044] rounded-2xl p-4 text-white">
+            <div className="mx-5 mt-4 bg-[#1e293b] rounded-2xl p-4 text-white">
               <p className="text-xs font-semibold uppercase tracking-widest text-white/50 mb-3">Scenario impact</p>
               <div className="grid grid-cols-3 gap-3">
                 <div>
@@ -198,13 +198,13 @@ export default function ScenarioPanel({
                       onClick={() => setType(opt.value)}
                       className={`w-full flex items-start gap-3 p-3 rounded-xl border text-left transition-colors ${
                         type === opt.value
-                          ? "border-[#0f2044] bg-[#0f2044]/5"
+                          ? "border-[#1e293b] bg-[#1e293b]/5"
                           : "border-slate-200 bg-white hover:border-slate-300"
                       }`}
                     >
                       <Icon size={16} className={`${opt.color} flex-shrink-0 mt-0.5`} />
                       <div>
-                        <p className={`text-sm font-semibold ${type === opt.value ? "text-[#0f2044]" : "text-slate-700"}`}>
+                        <p className={`text-sm font-semibold ${type === opt.value ? "text-[#1e293b]" : "text-slate-700"}`}>
                           {opt.label}
                         </p>
                         <p className="text-xs text-slate-400 mt-0.5">{opt.description}</p>
@@ -226,7 +226,7 @@ export default function ScenarioPanel({
                       onClick={() => setWeekNumber(value)}
                       className={`w-9 h-9 rounded-lg text-xs font-semibold transition-colors ${
                         weekNumber === value
-                          ? "bg-[#0f2044] text-white"
+                          ? "bg-[#1e293b] text-white"
                           : "bg-slate-100 text-slate-500 hover:bg-slate-200"
                       }`}
                     >
@@ -261,7 +261,7 @@ export default function ScenarioPanel({
               {/* Amount */}
               <div>
                 <label className="text-xs font-semibold uppercase tracking-widest text-slate-400 block mb-1.5">Amount (SGD)</label>
-                <div className="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2.5 focus-within:border-[#0f2044] transition-colors">
+                <div className="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2.5 focus-within:border-[#1e293b] transition-colors">
                   <span className="text-slate-400 text-sm">SGD</span>
                   <input
                     type="number"
@@ -289,7 +289,7 @@ export default function ScenarioPanel({
                   }
                   value={label}
                   onChange={(e) => setLabel(e.target.value)}
-                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-[#0f2044] transition-colors"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-[#1e293b] transition-colors"
                 />
               </div>
 
@@ -297,7 +297,7 @@ export default function ScenarioPanel({
                 <button
                   onClick={handleAdd}
                   disabled={!amount || parseFloat(amount) <= 0 || !label.trim()}
-                  className="flex-1 py-3 bg-[#0f2044] text-white rounded-xl text-sm font-semibold disabled:opacity-40"
+                  className="flex-1 py-3 bg-[#1e293b] text-white rounded-xl text-sm font-semibold disabled:opacity-40"
                 >
                   Apply to scenario
                 </button>

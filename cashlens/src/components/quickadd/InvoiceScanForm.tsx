@@ -169,7 +169,7 @@ export default function InvoiceScanForm({ onDone }: Props) {
           onDrop={handleDrop}
           onClick={() => fileInputRef.current?.click()}
           className={`border-2 border-dashed rounded-2xl p-8 text-center cursor-pointer transition-colors ${
-            dragging ? "border-[#0f2044] bg-blue-50" : "border-slate-200 hover:border-slate-300 bg-white"
+            dragging ? "border-[#1e293b] bg-blue-50" : "border-slate-200 hover:border-slate-300 bg-white"
           }`}
         >
           <FileText size={28} className="mx-auto text-slate-300 mb-3" />
@@ -204,7 +204,7 @@ export default function InvoiceScanForm({ onDone }: Props) {
   if (stage === "uploading" || stage === "extracting") {
     return (
       <div className="flex flex-col items-center gap-4 py-12">
-        <div className="w-10 h-10 border-2 border-[#0f2044] border-t-transparent rounded-full animate-spin" />
+        <div className="w-10 h-10 border-2 border-[#1e293b] border-t-transparent rounded-full animate-spin" />
         <div className="text-center">
           <p className="text-sm font-semibold text-slate-800">
             {stage === "uploading" ? "Uploading file…" : "Reading invoice with Claude…"}
@@ -237,7 +237,7 @@ export default function InvoiceScanForm({ onDone }: Props) {
         {/* Editable amount */}
         <div>
           <label className="text-xs font-semibold uppercase tracking-widest text-slate-400 block mb-1.5">Amount (SGD)</label>
-          <div className="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2.5 focus-within:border-[#0f2044] transition-colors">
+          <div className="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2.5 focus-within:border-[#1e293b] transition-colors">
             <span className="text-slate-400 text-sm">SGD</span>
             <input
               type="number"
@@ -259,7 +259,7 @@ export default function InvoiceScanForm({ onDone }: Props) {
               onClick={() => setType(t)}
               className={`py-2.5 rounded-xl text-sm font-semibold transition-colors ${
                 type === t
-                  ? t === "inflow" ? "bg-emerald-500 text-white" : "bg-[#0f2044] text-white"
+                  ? t === "inflow" ? "bg-emerald-500 text-white" : "bg-[#1e293b] text-white"
                   : "bg-slate-100 text-slate-500"
               }`}
             >
@@ -275,7 +275,7 @@ export default function InvoiceScanForm({ onDone }: Props) {
             type="text"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-[#0f2044] transition-colors"
+            className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-[#1e293b] transition-colors"
           />
         </div>
 
@@ -288,7 +288,7 @@ export default function InvoiceScanForm({ onDone }: Props) {
               setCategory(e.target.value);
               setIsCrossBorder(e.target.value.startsWith("overseas"));
             }}
-            className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-[#0f2044] transition-colors"
+            className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-[#1e293b] transition-colors"
           >
             {CATEGORIES.map((c) => (
               <option key={c.value} value={c.value}>{c.label}</option>
@@ -313,7 +313,7 @@ export default function InvoiceScanForm({ onDone }: Props) {
                 type="button"
                 onClick={() => setWeekNumber(w)}
                 className={`w-9 h-9 rounded-lg text-xs font-semibold transition-colors ${
-                  weekNumber === w ? "bg-[#0f2044] text-white" : "bg-slate-100 text-slate-500 hover:bg-slate-200"
+                  weekNumber === w ? "bg-[#1e293b] text-white" : "bg-slate-100 text-slate-500 hover:bg-slate-200"
                 }`}
               >
                 {w}
@@ -352,7 +352,7 @@ export default function InvoiceScanForm({ onDone }: Props) {
             <button
               onClick={() => handleConfirm()}
               disabled={submitting || !description || amount <= 0}
-              className="w-full py-3 bg-[#0f2044] text-white rounded-xl text-sm font-semibold disabled:opacity-40"
+              className="w-full py-3 bg-[#1e293b] text-white rounded-xl text-sm font-semibold disabled:opacity-40"
             >
               {submitting ? "Saving…" : `Add ${formatSGD(amount)} to Week ${weekNumber}`}
             </button>

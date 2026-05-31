@@ -62,7 +62,7 @@ export default function ImportWizard({ onClose }: Props) {
           </div>
           <button
             onClick={onClose}
-            className="w-full py-3 bg-[#0f2044] text-white rounded-xl text-sm font-semibold"
+            className="w-full py-3 bg-[#1e293b] text-white rounded-xl text-sm font-semibold"
           >
             View my forecast
           </button>
@@ -146,7 +146,7 @@ function WizardShell({
             {STEPS.map((s, i) => (
               <div key={s.key} className="flex items-center gap-1 flex-1">
                 <div className={`h-1.5 flex-1 rounded-full transition-colors ${
-                  i < stepIndex ? "bg-emerald-400" : i === stepIndex ? "bg-[#0f2044]" : "bg-slate-200"
+                  i < stepIndex ? "bg-emerald-400" : i === stepIndex ? "bg-[#1e293b]" : "bg-slate-200"
                 }`} />
               </div>
             ))}

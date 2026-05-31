@@ -1,9 +1,13 @@
 import { BrowserRouter, Routes, Route, NavLink } from "react-router-dom";
-import { LayoutDashboard, BarChart2, Bell, Landmark } from "lucide-react";
+import { LayoutDashboard, BarChart2, Bell, Landmark, History, CreditCard } from "lucide-react";
+import { SignedIn, SignedOut, UserButton } from "@clerk/clerk-react";
 import Dashboard from "./pages/Dashboard";
 import Breakdown from "./pages/Breakdown";
 import AlertDetail from "./pages/AlertDetail";
 import Facilities from "./pages/Facilities";
+import Activity from "./pages/Activity";
+import Billing from "./pages/Billing";
+import SignInPage from "./pages/SignInPage";
 import { useQuery } from "convex/react";
 import { api } from "../convex/_generated/api";
 
@@ -16,40 +20,51 @@ function NavBar() {
     { to: "/breakdown", icon: BarChart2, label: "Cash Flow" },
     { to: "/alert", icon: Bell, label: "Alert", badge: hasAlert },
     { to: "/facilities", icon: Landmark, label: "Facilities" },
+    { to: "/activity", icon: History, label: "Activity" },
+    { to: "/billing", icon: CreditCard, label: "Billing" },
   ];
 
   return (
     <>
       {/* Desktop top nav */}
-      <header className="hidden md:flex items-center justify-between px-8 py-4 bg-[#0f2044] shadow-md sticky top-0 z-40">
+      <header className="hidden md:flex items-center justify-between px-8 py-4 bg-[#1e293b] shadow-md sticky top-0 z-40">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-emerald-400 flex items-center justify-center">
-            <span className="text-[#0f2044] font-bold text-sm">CL</span>
+          <div className="w-8 h-8 rounded-lg bg-sky-300 flex items-center justify-center">
+            <span className="text-[#1e293b] font-bold text-sm">CL</span>
           </div>
           <span className="text-white font-semibold text-lg tracking-tight">CashLens</span>
         </div>
-        <nav className="flex items-center gap-1">
-          {navItems.map(({ to, icon: Icon, label, badge }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={to === "/"}
-              className={({ isActive }) =>
-                `flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors relative ${
-                  isActive
-                    ? "bg-white/15 text-white"
-                    : "text-white/60 hover:text-white hover:bg-white/10"
-                }`
-              }
-            >
-              <Icon size={16} />
-              {label}
-              {badge && (
-                <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-amber-400" />
-              )}
-            </NavLink>
-          ))}
-        </nav>
+        <div className="flex items-center gap-2">
+          <nav className="flex items-center gap-1">
+            {navItems.map(({ to, icon: Icon, label, badge }) => (
+              <NavLink
+                key={to}
+                to={to}
+                end={to === "/"}
+                className={({ isActive }) =>
+                  `flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors relative ${
+                    isActive
+                      ? "bg-white/15 text-white"
+                      : "text-white/60 hover:text-white hover:bg-white/10"
+                  }`
+                }
+              >
+                <Icon size={16} />
+                {label}
+                {badge && (
+                  <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-amber-400" />
+                )}
+              </NavLink>
+            ))}
+          </nav>
+          <UserButton
+            appearance={{
+              elements: {
+                avatarBox: "w-8 h-8",
+              },
+            }}
+          />
+        </div>
       </header>
 
       {/* Mobile bottom tab bar */}
@@ -61,7 +76,7 @@ function NavBar() {
             end={to === "/"}
             className={({ isActive }) =>
               `flex-1 flex flex-col items-center justify-center py-3 gap-0.5 relative transition-colors ${
-                isActive ? "text-[#0f2044]" : "text-slate-400"
+                isActive ? "text-[#1e293b]" : "text-slate-400"
               }`
             }
           >
@@ -73,7 +88,7 @@ function NavBar() {
                     <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-amber-400 ring-2 ring-white" />
                   )}
                 </div>
-                <span className={`text-[11px] font-medium mt-0.5 ${isActive ? "text-[#0f2044]" : "text-slate-400"}`}>
+                <span className={`text-[11px] font-medium mt-0.5 ${isActive ? "text-[#1e293b]" : "text-slate-400"}`}>
                   {label}
                 </span>
               </>
@@ -99,14 +114,21 @@ function Layout({ children }: { children: React.ReactNode }) {
 export default function App() {
   return (
     <BrowserRouter>
+      <SignedOut>
+        <SignInPage />
+      </SignedOut>
+      <SignedIn>
       <Layout>
         <Routes>
           <Route path="/" element={<Dashboard />} />
           <Route path="/breakdown" element={<Breakdown />} />
           <Route path="/alert" element={<AlertDetail />} />
           <Route path="/facilities" element={<Facilities />} />
+          <Route path="/activity" element={<Activity />} />
+          <Route path="/billing" element={<Billing />} />
         </Routes>
       </Layout>
+      </SignedIn>
     </BrowserRouter>
   );
 }

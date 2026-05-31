@@ -126,7 +126,7 @@ export default function UploadStep({ onCsvReady, onNonCsvDone }: Props) {
         onDrop={(e) => { e.preventDefault(); setDragging(false); addFiles(e.dataTransfer.files); }}
         onClick={() => fileInputRef.current?.click()}
         className={`border-2 border-dashed rounded-2xl p-8 text-center cursor-pointer transition-colors ${
-          dragging ? "border-[#0f2044] bg-blue-50" : "border-slate-200 hover:border-slate-300 bg-white"
+          dragging ? "border-[#1e293b] bg-blue-50" : "border-slate-200 hover:border-slate-300 bg-white"
         }`}
       >
         <Upload size={28} className="mx-auto text-slate-300 mb-3" />
@@ -195,7 +195,7 @@ export default function UploadStep({ onCsvReady, onNonCsvDone }: Props) {
               </div>
               <div className="flex items-center gap-2">
                 {item.status === "uploading" && (
-                  <div className="w-4 h-4 border-2 border-[#0f2044] border-t-transparent rounded-full animate-spin" />
+                  <div className="w-4 h-4 border-2 border-[#1e293b] border-t-transparent rounded-full animate-spin" />
                 )}
                 {item.status === "done" && <span className="text-emerald-500 text-sm">✓</span>}
                 {(item.status === "pending" || item.status === "error") && (
@@ -214,7 +214,7 @@ export default function UploadStep({ onCsvReady, onNonCsvDone }: Props) {
         {anyPending && (
           <button
             onClick={uploadAll}
-            className="w-full py-3 bg-[#0f2044] text-white rounded-xl text-sm font-semibold"
+            className="w-full py-3 bg-[#1e293b] text-white rounded-xl text-sm font-semibold"
           >
             Upload {queue.filter((q) => q.status === "pending").length} file{queue.filter((q) => q.status === "pending").length > 1 ? "s" : ""}
           </button>
@@ -222,7 +222,7 @@ export default function UploadStep({ onCsvReady, onNonCsvDone }: Props) {
         {allDone && (
           <button
             onClick={handleContinue}
-            className="w-full py-3 bg-[#0f2044] text-white rounded-xl text-sm font-semibold"
+            className="w-full py-3 bg-[#1e293b] text-white rounded-xl text-sm font-semibold"
           >
             Continue →
           </button>

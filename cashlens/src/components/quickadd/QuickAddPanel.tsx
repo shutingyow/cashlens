@@ -37,7 +37,7 @@ export default function QuickAddPanel({ onClose }: Props) {
             onClick={() => setTab("scan")}
             className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors ${
               tab === "scan"
-                ? "bg-[#0f2044] text-white"
+                ? "bg-[#1e293b] text-white"
                 : "bg-slate-100 text-slate-500 hover:bg-slate-200"
             }`}
           >
@@ -48,7 +48,7 @@ export default function QuickAddPanel({ onClose }: Props) {
             onClick={() => setTab("manual")}
             className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors ${
               tab === "manual"
-                ? "bg-[#0f2044] text-white"
+                ? "bg-[#1e293b] text-white"
                 : "bg-slate-100 text-slate-500 hover:bg-slate-200"
             }`}
           >

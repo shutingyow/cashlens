@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useQuery } from "convex/react";
+import { useQuery, useMutation } from "convex/react";
 import { api } from "../../convex/_generated/api";
 import { useNavigate } from "react-router-dom";
 import {
@@ -14,11 +14,12 @@ import {
   ResponsiveContainer,
   Cell,
 } from "recharts";
-import { AlertTriangle, TrendingDown, ArrowRight, Building2, Upload, Landmark, Plus, GitBranch } from "lucide-react";
+import { AlertTriangle, TrendingDown, ArrowRight, Building2, Upload, Landmark, Plus, GitBranch, Trash2 } from "lucide-react";
 import { formatSGD, formatSGDCompact } from "../lib/format";
 import ImportWizard from "../components/wizard/ImportWizard";
 import QuickAddPanel from "../components/quickadd/QuickAddPanel";
 import ScenarioPanel from "../components/scenario/ScenarioPanel";
+import WelcomeScreen from "../components/WelcomeScreen";
 import { useScenario } from "../hooks/useScenario";
 
 function BalanceCard({ label, value, sub, color }: { label: string; value: string; sub?: string; color?: string }) {
@@ -37,7 +38,7 @@ function ScenarioTooltip({ active, payload, label, hasScenario }: { active?: boo
   const actual = payload.find((p) => p.dataKey === "balance");
   const scenario = payload.find((p) => p.dataKey === "scenarioBalance");
   return (
-    <div className="bg-[#0f2044] text-white px-3 py-2.5 rounded-xl shadow-lg text-sm space-y-1 min-w-[140px]">
+    <div className="bg-[#1e293b] text-white px-3 py-2.5 rounded-xl shadow-lg text-sm space-y-1 min-w-[140px]">
       <p className="font-medium text-white/70 text-xs">{label}</p>
       {actual && <p className="tabular-nums">Actual: {formatSGD(actual.value)}</p>}
       {hasScenario && scenario && (
@@ -57,6 +58,8 @@ export default function Dashboard() {
   const [showWizard, setShowWizard] = useState(false);
   const [showQuickAdd, setShowQuickAdd] = useState(false);
   const [showScenario, setShowScenario] = useState(false);
+  const [confirmClear, setConfirmClear] = useState(false);
+  const clearAllData = useMutation(api.mutations.clearAllData);
 
   const baseWeeks = (weeks ?? []).map((w) => ({
     weekNumber: w.weekNumber,
@@ -80,7 +83,7 @@ export default function Dashboard() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="w-8 h-8 border-2 border-[#0f2044] border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-2 border-[#1e293b] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -99,13 +102,29 @@ export default function Dashboard() {
   const warningWeeks = chartData.filter((w) => w.warning);
 
   const getBarColor = (entry: { breach: boolean; warning: boolean }) => {
-    if (entry.breach) return "#ef4444";
-    if (entry.warning) return "#f59e0b";
-    return "#10b981";
+    if (entry.breach) return "#f87171";
+    if (entry.warning) return "#fbbf24";
+    return "#60a5fa";
   };
 
   const showAlertBanner = alert && !alert.isDismissed && alert.weekNumber <= 4;
   const hasAnyAlert = alert && !alert.isDismissed;
+
+  // Show welcome screen for new users with no real data
+  if (!profile?.hasRealData) {
+    return (
+      <>
+        {showWizard && <ImportWizard onClose={() => setShowWizard(false)} />}
+        {showQuickAdd && <QuickAddPanel onClose={() => setShowQuickAdd(false)} />}
+        <WelcomeScreen
+          companyName={profile?.name ?? "CashLens"}
+          onImport={() => setShowWizard(true)}
+          onScan={() => setShowQuickAdd(true)}
+          onManual={() => setShowQuickAdd(true)}
+        />
+      </>
+    );
+  }
 
   return (
     <>
@@ -126,7 +145,7 @@ export default function Dashboard() {
       {/* Header */}
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#0f2044] flex items-center justify-center flex-shrink-0 mt-0.5">
+          <div className="w-10 h-10 rounded-xl bg-[#1e293b] flex items-center justify-center flex-shrink-0 mt-0.5">
             <Building2 size={18} className="text-emerald-400" />
           </div>
           <div>
@@ -139,7 +158,7 @@ export default function Dashboard() {
             onClick={() => setShowScenario(true)}
             className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold flex-shrink-0 transition-colors ${
               hasAdjustments
-                ? "bg-violet-600 text-white"
+                ? "bg-[#334155] text-white"
                 : "bg-slate-100 text-slate-600 hover:bg-slate-200"
             }`}
           >
@@ -148,27 +167,43 @@ export default function Dashboard() {
           </button>
           <button
             onClick={() => setShowWizard(true)}
-            className="flex items-center gap-1.5 px-3 py-2 bg-[#0f2044] text-white rounded-xl text-xs font-semibold flex-shrink-0"
+            className="flex items-center gap-1.5 px-3 py-2 bg-[#1e293b] text-white rounded-xl text-xs font-semibold flex-shrink-0"
           >
             <Upload size={13} />
             Import
           </button>
+          {profile?.hasRealData && !confirmClear && (
+            <button
+              onClick={() => setConfirmClear(true)}
+              className="flex items-center gap-1 px-2 py-2 rounded-xl text-xs text-slate-400 hover:text-red-500 hover:bg-red-50 transition-colors flex-shrink-0"
+              title="Clear all imported data"
+            >
+              <Trash2 size={13} />
+            </button>
+          )}
         </div>
       </div>
 
-      {/* Sample data banner — shown when no real data yet */}
-      {!profile?.hasRealData && (
-        <button
-          onClick={() => setShowWizard(true)}
-          className="w-full flex items-start gap-3 bg-[#0f2044]/5 border border-[#0f2044]/20 rounded-2xl p-4 text-left hover:bg-[#0f2044]/10 transition-colors"
-        >
-          <Upload size={18} className="text-[#0f2044] flex-shrink-0 mt-0.5" />
-          <div className="flex-1 min-w-0">
-            <p className="text-sm font-semibold text-[#0f2044]">You're viewing sample data</p>
-            <p className="text-xs text-slate-500 mt-0.5">Upload your own bank statement or CSV to see your real cash position</p>
+      {/* Clear data confirmation banner */}
+      {confirmClear && (
+        <div className="flex items-center gap-3 bg-red-50 border border-red-200 rounded-2xl p-4">
+          <Trash2 size={16} className="text-red-400 flex-shrink-0" />
+          <p className="text-sm text-red-700 flex-1">Clear all imported transactions and reset to sample data?</p>
+          <div className="flex gap-2 flex-shrink-0">
+            <button
+              onClick={() => setConfirmClear(false)}
+              className="px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-800 transition-colors"
+            >
+              Cancel
+            </button>
+            <button
+              onClick={async () => { await clearAllData(); setConfirmClear(false); }}
+              className="px-3 py-1.5 text-xs font-semibold bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors"
+            >
+              Clear data
+            </button>
           </div>
-          <ArrowRight size={16} className="text-[#0f2044] flex-shrink-0 mt-1" />
-        </button>
+        </div>
       )}
 
       {/* Alert banner — shown if alert falls within 4 weeks */}
@@ -238,11 +273,11 @@ export default function Dashboard() {
           return (
             <button
               onClick={() => navigate("/facilities")}
-              className="bg-[#0f2044] rounded-2xl p-4 text-left shadow-sm hover:bg-[#1a3360] transition-colors"
+              className="bg-[#1e293b] rounded-2xl p-4 text-left shadow-sm hover:bg-[#334155] transition-colors"
             >
               <p className="text-xs font-medium text-white/50 uppercase tracking-widest mb-1">Total Liquidity</p>
               <p className="text-xl font-bold tabular-nums text-white">{formatSGDCompact(total)}</p>
-              <p className="text-xs text-emerald-400 mt-1">{formatSGDCompact(avail)} credit available</p>
+              <p className="text-xs text-sky-300 mt-1">{formatSGDCompact(avail)} credit available</p>
             </button>
           );
         })()}
@@ -264,7 +299,7 @@ export default function Dashboard() {
               </span>
             )}
             <span className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block" /> OK
+              <span className="w-2.5 h-2.5 rounded-sm bg-blue-400 inline-block" /> OK
             </span>
             <span className="flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block" /> Near limit
@@ -349,7 +384,7 @@ export default function Dashboard() {
             </div>
             <button
               onClick={() => navigate("/facilities")}
-              className="text-xs text-[#0f2044] font-medium flex items-center gap-1"
+              className="text-xs text-[#1e293b] font-medium flex items-center gap-1"
             >
               View all <ArrowRight size={12} />
             </button>
@@ -369,7 +404,7 @@ export default function Dashboard() {
                   <p className="text-[11px] text-slate-400 mt-0.5">available · {utilPct}% drawn</p>
                   <div className="mt-2 h-1 bg-slate-100 rounded-full overflow-hidden">
                     <div
-                      className={`h-full rounded-full ${utilPct >= 80 ? "bg-red-400" : utilPct >= 50 ? "bg-amber-400" : "bg-emerald-400"}`}
+                      className={`h-full rounded-full ${utilPct >= 80 ? "bg-red-400" : utilPct >= 50 ? "bg-amber-400" : "bg-sky-400"}`}
                       style={{ width: `${utilPct}%` }}
                     />
                   </div>
@@ -384,7 +419,7 @@ export default function Dashboard() {
     {/* Floating action button */}
     <button
       onClick={() => setShowQuickAdd(true)}
-      className="fixed bottom-24 right-4 md:bottom-8 md:right-8 z-30 w-14 h-14 rounded-full bg-[#0f2044] text-white shadow-lg flex items-center justify-center hover:bg-[#1a3360] active:scale-95 transition-all"
+      className="fixed bottom-24 right-4 md:bottom-8 md:right-8 z-30 w-14 h-14 rounded-full bg-[#1e293b] text-white shadow-lg flex items-center justify-center hover:bg-[#334155] active:scale-95 transition-all"
       aria-label="Add transaction"
     >
       <Plus size={24} />

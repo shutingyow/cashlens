@@ -70,13 +70,13 @@ function TransactionCard({ tx, selected, onToggle }: { tx: TxRow; selected: bool
     : "bg-white";
 
   return (
-    <div className={`border rounded-xl p-3.5 transition-colors ${rowBg} ${selected ? "ring-2 ring-[#0f2044]" : "border-slate-100"}`}>
+    <div className={`border rounded-xl p-3.5 transition-colors ${rowBg} ${selected ? "ring-2 ring-[#1e293b]" : "border-slate-100"}`}>
       <div className="flex items-start gap-3">
         {/* Checkbox */}
         <button
           onClick={onToggle}
           className={`w-5 h-5 rounded border-2 flex items-center justify-center flex-shrink-0 mt-0.5 transition-colors ${
-            selected ? "bg-[#0f2044] border-[#0f2044]" : "border-slate-300 bg-white"
+            selected ? "bg-[#1e293b] border-[#1e293b]" : "border-slate-300 bg-white"
           }`}
         >
           {selected && <Check size={11} className="text-white" />}
@@ -98,7 +98,7 @@ function TransactionCard({ tx, selected, onToggle }: { tx: TxRow; selected: bool
                 defaultValue={tx.amount}
                 onBlur={(e) => saveEdit("amount", e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && saveEdit("amount", e.currentTarget.value)}
-                className="w-24 text-xs border border-[#0f2044] rounded px-1.5 py-0.5 font-mono"
+                className="w-24 text-xs border border-[#1e293b] rounded px-1.5 py-0.5 font-mono"
               />
             ) : (
               <button
@@ -142,7 +142,7 @@ function TransactionCard({ tx, selected, onToggle }: { tx: TxRow; selected: bool
                 defaultValue={tx.weekNumber ?? ""}
                 onBlur={(e) => saveEdit("weekNumber", e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && saveEdit("weekNumber", e.currentTarget.value)}
-                className="w-16 text-xs border border-[#0f2044] rounded px-1.5 py-0.5"
+                className="w-16 text-xs border border-[#1e293b] rounded px-1.5 py-0.5"
               />
             ) : (
               <button
@@ -191,7 +191,7 @@ export default function ReviewStep({ uploadId, onDone }: Props) {
   if (!upload || upload.status === "extracting" || !transactions) {
     return (
       <div className="flex flex-col items-center gap-3 py-12">
-        <div className="w-8 h-8 border-2 border-[#0f2044] border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-2 border-[#1e293b] border-t-transparent rounded-full animate-spin" />
         <p className="text-sm text-slate-500">Extracting transactions…</p>
         <p className="text-xs text-slate-400">This usually takes a few seconds.</p>
       </div>
@@ -334,7 +334,7 @@ export default function ReviewStep({ uploadId, onDone }: Props) {
         <button
           onClick={acceptAll}
           disabled={submitting || pending.length === 0}
-          className="w-full py-3 bg-[#0f2044] text-white rounded-xl text-sm font-semibold disabled:opacity-40"
+          className="w-full py-3 bg-[#1e293b] text-white rounded-xl text-sm font-semibold disabled:opacity-40"
         >
           {submitting ? "Saving…" : `Accept all ${pending.length} transactions`}
         </button>
@@ -342,7 +342,7 @@ export default function ReviewStep({ uploadId, onDone }: Props) {
           <button
             onClick={acceptSelected}
             disabled={submitting}
-            className="w-full py-2.5 border border-[#0f2044] text-[#0f2044] rounded-xl text-sm font-medium"
+            className="w-full py-2.5 border border-[#1e293b] text-[#1e293b] rounded-xl text-sm font-medium"
           >
             Accept selected ({selected.size})
           </button>

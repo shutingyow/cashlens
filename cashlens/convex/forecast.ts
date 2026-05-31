@@ -1,5 +1,6 @@
 import { internalMutation, query } from "./_generated/server";
 import { v } from "convex/values";
+import { internal } from "./_generated/api";
 
 export const recalculate = internalMutation({
   args: {},
@@ -99,6 +100,12 @@ export const recalculate = internalMutation({
       await ctx.db.delete(alert._id);
     }
 
+    const lowestBalance = updatedWeeks.reduce(
+      (min, w) => (w.closingBalance < min ? w.closingBalance : min),
+      Infinity
+    );
+    const breachCount = updatedWeeks.filter((w) => w.closingBalance < threshold).length;
+
     if (breachWeek) {
       await ctx.db.insert("alerts", {
         isActive: true,
@@ -112,7 +119,22 @@ export const recalculate = internalMutation({
         recommendedActionDetail: "Check for any overdue customer invoices that could be collected before the projected shortfall week.",
         isDismissed: false,
       });
+
+      await ctx.scheduler.runAfter(0, internal.activityLog.writeLog, {
+        type: "alert_triggered",
+        title: `Cash alert — Week ${breachWeek.weekNumber}`,
+        detail: `Projected balance drops to ${formatSGD(breachWeek.closingBalance)}, below ${formatSGD(threshold)} threshold`,
+        meta: { weekNumber: breachWeek.weekNumber, lowestBalance: Math.round(breachWeek.closingBalance) },
+      });
     }
+
+    // Log forecast update
+    await ctx.scheduler.runAfter(0, internal.activityLog.writeLog, {
+      type: "forecast_updated",
+      title: "Forecast recalculated",
+      detail: `Lowest balance: ${formatSGD(lowestBalance)} · ${breachCount} week${breachCount !== 1 ? "s" : ""} below threshold`,
+      meta: { breachWeeks: breachCount, lowestBalance: Math.round(lowestBalance) },
+    });
 
     // Update forecast metadata
     const meta = await ctx.db.query("forecastMetadata").first();

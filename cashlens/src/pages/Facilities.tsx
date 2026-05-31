@@ -165,7 +165,7 @@ export default function Facilities() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="w-8 h-8 border-2 border-[#0f2044] border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-2 border-[#1e293b] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -192,7 +192,7 @@ export default function Facilities() {
       </div>
 
       {/* Liquidity summary */}
-      <div className="bg-[#0f2044] rounded-2xl p-5 text-white">
+      <div className="bg-[#1e293b] rounded-2xl p-5 text-white">
         <p className="text-xs font-semibold uppercase tracking-widest text-white/50 mb-3">Total Liquidity Position</p>
         <div className="flex items-end gap-2 mb-4">
           <p className="text-3xl font-bold tabular-nums">{formatSGD(totalLiquidity)}</p>
@@ -228,7 +228,7 @@ export default function Facilities() {
 
       {/* Speak to RM CTA */}
       <div className="flex items-start gap-3 bg-slate-50 border border-slate-200 rounded-2xl p-4">
-        <div className="w-9 h-9 rounded-xl bg-[#0f2044] flex items-center justify-center flex-shrink-0">
+        <div className="w-9 h-9 rounded-xl bg-[#1e293b] flex items-center justify-center flex-shrink-0">
           <Phone size={15} className="text-emerald-400" />
         </div>
         <div>

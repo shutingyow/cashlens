@@ -175,4 +175,51 @@ export default defineSchema({
     usageNote: v.string(),
     isActive: v.boolean(),
   }),
+
+  subscriptions: defineTable({
+    userId: v.string(),                  // Clerk user subject
+    stripeCustomerId: v.string(),
+    stripeSubscriptionId: v.optional(v.string()),
+    status: v.union(
+      v.literal("active"),
+      v.literal("trialing"),
+      v.literal("past_due"),
+      v.literal("canceled"),
+      v.literal("incomplete"),
+      v.literal("none")
+    ),
+    planInterval: v.optional(v.union(v.literal("month"), v.literal("year"))),
+    currentPeriodEnd: v.optional(v.number()),
+    cancelAtPeriodEnd: v.optional(v.boolean()),
+  })
+    .index("by_user", ["userId"])
+    .index("by_customer", ["stripeCustomerId"]),
+
+  activityLog: defineTable({
+    type: v.union(
+      v.literal("import_completed"),
+      v.literal("import_reversed"),
+      v.literal("transaction_added"),
+      v.literal("duplicates_removed"),
+      v.literal("alert_triggered"),
+      v.literal("alert_dismissed"),
+      v.literal("forecast_updated")
+    ),
+    title: v.string(),
+    detail: v.optional(v.string()),
+    // Flexible metadata per event type
+    meta: v.optional(v.object({
+      uploadId: v.optional(v.string()),
+      fileName: v.optional(v.string()),
+      rowCount: v.optional(v.number()),
+      weekNumber: v.optional(v.number()),
+      amount: v.optional(v.number()),
+      description: v.optional(v.string()),
+      breachWeeks: v.optional(v.number()),
+      lowestBalance: v.optional(v.number()),
+      removed: v.optional(v.number()),
+    })),
+    userId: v.optional(v.string()),
+    timestamp: v.number(),
+  }).index("by_timestamp", ["timestamp"]),
 });

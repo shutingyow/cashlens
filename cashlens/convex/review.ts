@@ -14,6 +14,7 @@ export const reviewTransactions = mutation({
   },
   handler: async (ctx, { decisions, uploadId }) => {
     const now = Date.now();
+    let accepted = 0;
 
     for (const { extractedTransactionId, action } of decisions) {
       await ctx.db.patch(extractedTransactionId, { reviewStatus: action === "accept" ? "accepted" : "rejected" });
@@ -24,7 +25,6 @@ export const reviewTransactions = mutation({
 
         const fp = tx.fingerprint ?? `${tx.date}|${tx.description}|${tx.amount}|${tx.type}`;
 
-        // Skip if already confirmed
         const existing = await ctx.db
           .query("confirmedTransactions")
           .withIndex("by_fingerprint", (q) => q.eq("fingerprint", fp))
@@ -45,16 +45,33 @@ export const reviewTransactions = mutation({
           confirmedAt: now,
           fingerprint: fp,
         });
+        accepted++;
       }
     }
 
-    // Mark company as having real data after first acceptance
     const profile = await ctx.db.query("companyProfile").first();
     if (profile && !profile.hasRealData) {
       const hasAccepted = decisions.some((d) => d.action === "accept");
       if (hasAccepted) {
         await ctx.db.patch(profile._id, { hasRealData: true });
       }
+    }
+
+    // Log import confirmed
+    if (accepted > 0) {
+      const upload = await ctx.db.get(uploadId);
+      const identity = await ctx.auth.getUserIdentity();
+      await ctx.scheduler.runAfter(0, internal.activityLog.writeLog, {
+        type: "import_completed",
+        title: `${accepted} transaction${accepted > 1 ? "s" : ""} imported`,
+        detail: upload?.fileName ? `From ${upload.fileName}` : undefined,
+        meta: {
+          uploadId: uploadId,
+          fileName: upload?.fileName,
+          rowCount: accepted,
+        },
+        userId: identity?.subject,
+      });
     }
 
     await ctx.scheduler.runAfter(0, internal.forecast.recalculate, {});
@@ -64,6 +81,7 @@ export const reviewTransactions = mutation({
 export const reverseImport = mutation({
   args: { uploadId: v.id("uploads") },
   handler: async (ctx, { uploadId }) => {
+    const upload = await ctx.db.get(uploadId);
     const txs = await ctx.db
       .query("confirmedTransactions")
       .withIndex("by_upload", (q) => q.eq("uploadId", uploadId))
@@ -72,6 +90,19 @@ export const reverseImport = mutation({
     for (const tx of txs) {
       await ctx.db.patch(tx._id, { isActive: false });
     }
+
+    const identity = await ctx.auth.getUserIdentity();
+    await ctx.scheduler.runAfter(0, internal.activityLog.writeLog, {
+      type: "import_reversed",
+      title: "Import reversed",
+      detail: upload?.fileName ? `${upload.fileName} — ${txs.length} transaction${txs.length > 1 ? "s" : ""} removed from forecast` : undefined,
+      meta: {
+        uploadId: uploadId,
+        fileName: upload?.fileName,
+        rowCount: txs.length,
+      },
+      userId: identity?.subject,
+    });
 
     await ctx.scheduler.runAfter(0, internal.forecast.recalculate, {});
   },
