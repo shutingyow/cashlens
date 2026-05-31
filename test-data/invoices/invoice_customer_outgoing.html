@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tax Invoice MT-2025-0189 — Meridian Trading Pte Ltd</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Arial', Helvetica, sans-serif; font-size: 13px; color: #1c1c1c; background: #f2f7f3; }
+  .page { background: #fff; max-width: 800px; margin: 30px auto; box-shadow: 0 2px 24px rgba(0,90,50,0.12); border-top: 5px solid #0d7a4e; }
+
+  /* Header */
+  .header { padding: 32px 48px 24px; display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid #e0ece4; }
+  .brand { }
+  .brand-name { font-size: 21px; font-weight: 900; color: #0d7a4e; letter-spacing: 0.5px; text-transform: uppercase; }
+  .brand-sub { font-size: 10px; color: #5a8a70; margin-top: 2px; letter-spacing: 1.5px; text-transform: uppercase; }
+  .brand-contact { margin-top: 10px; font-size: 11px; color: #666; line-height: 1.7; }
+  .brand-contact strong { color: #444; }
+
+  .invoice-meta { text-align: right; }
+  .tax-inv-stamp { display: inline-block; border: 2.5px solid #0d7a4e; color: #0d7a4e; font-size: 11px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; padding: 5px 14px; margin-bottom: 10px; }
+  .inv-number { font-size: 26px; font-weight: 300; color: #0d7a4e; letter-spacing: 1px; }
+  .inv-dates { margin-top: 8px; font-size: 11.5px; color: #555; line-height: 1.9; }
+  .inv-dates .dl { color: #aaa; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* Customer block */
+  .customer-block { padding: 22px 48px; background: #f8fdf9; border-bottom: 1px solid #e0ece4; display: flex; gap: 48px; }
+  .cust-col { flex: 1; }
+  .cust-col .col-label { font-size: 9px; text-transform: uppercase; letter-spacing: 2px; color: #0d7a4e; font-weight: 700; margin-bottom: 8px; }
+  .cust-name { font-size: 15px; font-weight: 700; color: #0d7a4e; margin-bottom: 4px; }
+  .cust-detail { font-size: 12px; color: #555; line-height: 1.75; }
+  .cust-detail .reg { font-size: 11px; color: #999; margin-top: 5px; }
+  .terms-col { }
+  .terms-item { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid #e8f2eb; font-size: 12px; }
+  .terms-item .tk { color: #888; }
+  .terms-item .tv { font-weight: 600; color: #2c5e41; }
+
+  /* Body */
+  .body { padding: 32px 48px; }
+
+  /* Table */
+  .items-table { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+  .items-table thead { }
+  .items-table thead th { padding: 10px 14px; background: #0d7a4e; color: #fff; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 600; }
+  .items-table thead th.r { text-align: right; }
+  .items-table tbody tr { border-bottom: 1px solid #e8f2eb; }
+  .items-table tbody tr:last-child { border-bottom: 2px solid #0d7a4e; }
+  .items-table tbody tr:nth-child(odd) { background: #fafcfb; }
+  .items-table tbody td { padding: 14px 14px; vertical-align: middle; }
+  .items-table tbody td.r { text-align: right; }
+  .item-name { font-weight: 700; color: #163b28; font-size: 13px; }
+  .item-code { font-size: 10.5px; color: #7aaa8e; margin-top: 2px; }
+  .item-desc { font-size: 11px; color: #888; margin-top: 2px; }
+  .unit-price { font-size: 13px; }
+  .line-total { font-size: 13px; font-weight: 600; color: #163b28; }
+
+  /* Totals */
+  .totals-section { display: flex; justify-content: flex-end; margin-top: 4px; }
+  .totals-card { width: 300px; border: 1px solid #c8e4d0; border-radius: 4px; overflow: hidden; }
+  .totals-row { display: flex; justify-content: space-between; padding: 9px 16px; border-bottom: 1px solid #e4f0e8; font-size: 13px; }
+  .totals-row .rl { color: #555; }
+  .totals-row .rv { font-weight: 500; color: #1a3d2a; }
+  .totals-row.gst-row { background: #f3fbf6; }
+  .totals-row.gst-row .rl { color: #0d7a4e; }
+  .totals-row.gst-row .rv { color: #0d7a4e; font-weight: 600; }
+  .totals-row.grand-row { background: #0d7a4e; border-bottom: none; }
+  .totals-row.grand-row .rl, .totals-row.grand-row .rv { color: #fff; font-size: 16px; font-weight: 800; }
+
+  /* GST Notice */
+  .gst-notice { margin-top: 20px; font-size: 11px; color: #888; background: #f8fdf9; border: 1px solid #c8e4d0; padding: 10px 16px; border-radius: 3px; line-height: 1.7; }
+  .gst-notice strong { color: #0d7a4e; }
+
+  /* Bank & notes */
+  .payment-section { margin-top: 28px; display: flex; gap: 28px; border-top: 1px solid #e0ece4; padding-top: 24px; }
+  .pay-box { flex: 1; }
+  .pay-box-title { font-size: 9.5px; text-transform: uppercase; letter-spacing: 2px; color: #0d7a4e; font-weight: 700; margin-bottom: 10px; border-bottom: 1px solid #c8e4d0; padding-bottom: 6px; }
+  .pay-line { font-size: 12px; color: #555; line-height: 1.85; }
+  .pay-line .pk { font-size: 10px; color: #aaa; text-transform: uppercase; letter-spacing: 0.5px; }
+  .terms-text { font-size: 12px; color: #555; line-height: 1.75; }
+
+  /* Footer */
+  .footer { margin-top: 28px; border-top: 1px solid #e0ece4; display: flex; justify-content: space-between; align-items: center; padding: 16px 48px 20px; }
+  .footer-left { font-size: 11px; color: #666; line-height: 1.7; }
+  .footer-right { text-align: right; }
+  .sig-area { font-size: 11px; color: #555; }
+  .sig-name { font-weight: 700; color: #163b28; font-size: 13px; margin-top: 24px; border-top: 1px solid #bbb; padding-top: 6px; }
+  .meridian-watermark { font-size: 9px; color: #b0cfba; text-transform: uppercase; letter-spacing: 3px; margin-top: 4px; }
+  .page-ref { background: #0d7a4e; color: #fff; padding: 10px 48px; font-size: 10px; letter-spacing: 0.5px; text-align: center; }
+
+  @media print { body { background: #fff; } .page { box-shadow: none; margin: 0; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="brand">
+      <div class="brand-name">Meridian Trading Pte Ltd</div>
+      <div class="brand-sub">Electronic Components &amp; Technology Solutions</div>
+      <div class="brand-contact">
+        3 Changi Business Park Central 2, #08-17<br>
+        Honeywell Building, Singapore 486030<br>
+        <strong>Tel:</strong> +65 6291 8800 &nbsp;|&nbsp; <strong>Fax:</strong> +65 6291 8801<br>
+        <strong>Email:</strong> accounts@meridiantrading.com.sg<br>
+        <strong>UEN:</strong> 201829043C &nbsp;|&nbsp; <strong>GST Reg:</strong> M90458312L
+      </div>
+    </div>
+    <div class="invoice-meta">
+      <div class="tax-inv-stamp">&#10004; Tax Invoice</div>
+      <div class="inv-number">MT-2025-0189</div>
+      <div class="inv-dates">
+        <div><span class="dl">Invoice Date</span></div>
+        <div><strong>08 July 2025</strong></div>
+        <div style="margin-top:4px"><span class="dl">Payment Due</span></div>
+        <div><strong>22 July 2025</strong> &nbsp;<span style="font-size:10px;color:#aaa">(Net 14)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customer block -->
+  <div class="customer-block">
+    <div class="cust-col">
+      <div class="col-label">Bill To</div>
+      <div class="cust-name">Apex Electronics Pte Ltd</div>
+      <div class="cust-detail">
+        25 Kallang Avenue, #03-01<br>
+        Apex Building, Singapore 339416<br>
+        Singapore
+        <div class="reg">
+          UEN: 200912378D &nbsp;|&nbsp; GST Reg: M90211044K<br>
+          Attn: Mr. Raymond Tan, Finance Manager<br>
+          Email: finance@apexelectronics.com.sg
+        </div>
+      </div>
+    </div>
+    <div class="terms-col" style="flex:1;">
+      <div class="col-label">Invoice Details</div>
+      <div class="terms-item"><span class="tk">Purchase Order Ref</span><span class="tv">APEX-PO-2025-0312</span></div>
+      <div class="terms-item"><span class="tk">Delivery Order</span><span class="tv">MT-DO-2025-0189</span></div>
+      <div class="terms-item"><span class="tk">Salesperson</span><span class="tv">Derek Lim (ext. 204)</span></div>
+      <div class="terms-item"><span class="tk">Delivery Mode</span><span class="tv">Own Transport</span></div>
+      <div class="terms-item"><span class="tk">Delivery Date</span><span class="tv">08 July 2025</span></div>
+    </div>
+  </div>
+
+  <div class="body">
+    <!-- Items Table -->
+    <table class="items-table">
+      <thead>
+        <tr>
+          <th style="width:36px">S/N</th>
+          <th>Description of Goods</th>
+          <th style="width:80px">Product Code</th>
+          <th class="r" style="width:60px">Qty</th>
+          <th class="r" style="width:100px">Unit Price (SGD)</th>
+          <th class="r" style="width:110px">Line Total (SGD)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>
+            <div class="item-name">Arduino Uno R4 WiFi Microcontroller Board</div>
+            <div class="item-code">SKU: MT-ARD-R4WIFI</div>
+            <div class="item-desc">ARM Cortex-M4, 48MHz, 256KB Flash — Official Arduino board, WiFi 2.4GHz built-in<br>Comes with USB-C cable, 1-year warranty</div>
+          </td>
+          <td>MT-ARD-R4WIFI</td>
+          <td class="r">200</td>
+          <td class="r">SGD 45.00</td>
+          <td class="r line-total">SGD 9,000.00</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>
+            <div class="item-name">LED Strip — WS2812B Addressable RGB, 5m Reel</div>
+            <div class="item-code">SKU: MT-LED-WS2812B-5M</div>
+            <div class="item-desc">60 LEDs/m, IP30, 5V DC, 5050 SMD chip — individually addressable, full-colour<br>Compatible with Arduino, Raspberry Pi, and NeoPixel libraries</div>
+          </td>
+          <td>MT-LED-WS2812B</td>
+          <td class="r">500</td>
+          <td class="r">SGD 18.00</td>
+          <td class="r line-total">SGD 9,000.00</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Totals -->
+    <div class="totals-section">
+      <div class="totals-card">
+        <div class="totals-row">
+          <span class="rl">Subtotal</span>
+          <span class="rv">SGD 18,000.00</span>
+        </div>
+        <div class="totals-row">
+          <span class="rl">Discount</span>
+          <span class="rv">SGD 0.00</span>
+        </div>
+        <div class="totals-row gst-row">
+          <span class="rl">GST @ 9%</span>
+          <span class="rv">SGD 1,620.00</span>
+        </div>
+        <div class="totals-row grand-row">
+          <span class="rl">TOTAL PAYABLE</span>
+          <span class="rv">SGD 19,620.00</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="gst-notice">
+      <strong>GST Notice:</strong> Meridian Trading Pte Ltd (GST Reg No. M90458312L) is registered for Goods &amp; Services Tax. GST of SGD 1,620.00 has been charged at the prevailing rate of 9% on the taxable supply of SGD 18,000.00.
+    </div>
+
+    <!-- Payment & Notes -->
+    <div class="payment-section">
+      <div class="pay-box">
+        <div class="pay-box-title">Payment Instructions</div>
+        <div class="pay-line">
+          <span class="pk">Bank</span><br>
+          OCBC Bank (Oversea-Chinese Banking Corp.)<br>
+          <span class="pk">Account Name</span><br>
+          Meridian Trading Pte Ltd<br>
+          <span class="pk">Account Number</span><br>
+          501-123456-001<br>
+          <span class="pk">Bank / Branch Code</span><br>
+          7339 / 501<br>
+          <span class="pk">SWIFT / BIC</span><br>
+          OCBCSGSG<br>
+          <span class="pk">PayNow UEN</span><br>
+          201829043C
+        </div>
+      </div>
+      <div class="pay-box">
+        <div class="pay-box-title">Terms &amp; Conditions</div>
+        <div class="terms-text">
+          Payment is due within <strong>14 days</strong> from invoice date (<strong>22 July 2025</strong>).<br><br>
+          A late payment charge of 1.5% per month will apply to outstanding balances after the due date.<br><br>
+          Goods remain the property of Meridian Trading Pte Ltd until payment is received in full.<br><br>
+          Please email remittance to <strong>accounts@meridiantrading.com.sg</strong> upon payment, quoting invoice <strong>MT-2025-0189</strong>.
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /body -->
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="footer-left">
+      <strong>Meridian Trading Pte Ltd</strong><br>
+      UEN: 201829043C &nbsp;|&nbsp; GST Reg: M90458312L<br>
+      This is a computer-generated Tax Invoice.<br>
+      No wet ink signature is required.
+    </div>
+    <div class="footer-right">
+      <div class="sig-area">
+        For and on behalf of<br>
+        <div class="sig-name">Meridian Trading Pte Ltd</div>
+        <div style="font-size:11px; color:#888; margin-top:2px;">Authorised Signatory</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-ref">
+    Tax Invoice MT-2025-0189 &nbsp;|&nbsp; Issued: 08 Jul 2025 &nbsp;|&nbsp; Page 1 of 1 &nbsp;|&nbsp; For enquiries: accounts@meridiantrading.com.sg
+  </div>
+
+</div>
+</body>
+</html>

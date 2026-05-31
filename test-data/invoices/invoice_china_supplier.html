@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invoice SMC-2025-301 — Shenzhen Micro Components Co., Ltd</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Times New Roman', Times, serif; font-size: 13px; color: #1a1a1a; background: #f0f0f0; }
+  .page { background: #fff; max-width: 800px; margin: 30px auto; box-shadow: 0 2px 12px rgba(0,0,0,0.15); }
+
+  /* Top accent bar */
+  .top-bar { background: #c0392b; height: 6px; }
+
+  /* Header */
+  .header { padding: 28px 44px 20px; border-bottom: 3px double #c0392b; display: flex; justify-content: space-between; align-items: flex-start; }
+  .company-cn { font-size: 20px; color: #c0392b; font-weight: 700; margin-bottom: 2px; letter-spacing: 2px; }
+  .company-en { font-size: 13px; color: #333; font-weight: 700; margin-bottom: 8px; }
+  .company-addr { font-size: 11px; color: #555; line-height: 1.7; }
+  .company-addr .cn-addr { color: #888; font-size: 11px; }
+  .invoice-title-box { text-align: right; }
+  .invoice-title-box .title-cn { font-size: 13px; color: #c0392b; margin-bottom: 4px; letter-spacing: 3px; }
+  .invoice-title-box .title-en { font-size: 22px; font-weight: 700; color: #1a1a1a; letter-spacing: 1px; }
+  .invoice-title-box .inv-ref { margin-top: 6px; font-size: 12px; }
+  .inv-ref .ref-label { color: #888; }
+  .inv-ref .ref-val { font-weight: 700; color: #c0392b; font-size: 14px; }
+
+  /* Info grid */
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-bottom: 1px solid #ddd; }
+  .info-left { padding: 18px 44px; border-right: 1px solid #ddd; }
+  .info-right { padding: 18px 44px; }
+  .info-grid .label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: #999; margin-bottom: 2px; }
+  .info-grid .value { font-size: 13px; color: #222; font-weight: 600; margin-bottom: 10px; }
+  .info-grid .buyer-name { font-size: 15px; color: #c0392b; font-weight: 700; }
+
+  /* Body */
+  .body { padding: 28px 44px; }
+
+  /* Table */
+  .items-table { width: 100%; border-collapse: collapse; margin-bottom: 0; font-family: Arial, sans-serif; font-size: 12px; }
+  .items-table thead tr { background: #c0392b; }
+  .items-table thead th { color: #fff; padding: 9px 12px; text-align: left; font-size: 11px; letter-spacing: 0.5px; }
+  .items-table thead th.right { text-align: right; }
+  .items-table thead th.center { text-align: center; }
+  .items-table tbody tr { border-bottom: 1px solid #eee; }
+  .items-table tbody tr:nth-child(even) { background: #fdf8f8; }
+  .items-table tbody td { padding: 12px 12px; vertical-align: top; }
+  .items-table tbody td.right { text-align: right; }
+  .items-table tbody td.center { text-align: center; }
+  .item-name { font-weight: 700; color: #1a1a1a; }
+  .item-spec { font-size: 10px; color: #888; margin-top: 2px; }
+  .items-table tfoot tr { background: #fdf8f8; }
+  .items-table tfoot td { padding: 8px 12px; }
+
+  /* Totals block */
+  .totals-block { border: 1px solid #ddd; margin-top: 20px; }
+  .totals-block table { width: 100%; border-collapse: collapse; }
+  .totals-block td { padding: 8px 16px; font-size: 13px; font-family: Arial, sans-serif; }
+  .totals-block .t-label { color: #555; }
+  .totals-block .t-value { text-align: right; font-weight: 600; }
+  .totals-block tr { border-bottom: 1px solid #eee; }
+  .totals-block tr:last-child { border-bottom: none; }
+  .totals-block .grand-total { background: #c0392b; }
+  .totals-block .grand-total td { color: #fff; font-size: 16px; font-weight: 700; padding: 12px 16px; }
+  .fx-row td { background: #fff8f0; color: #b85c00 !important; font-size: 12px; }
+  .fx-note { font-size: 10px; color: #aaa; }
+
+  /* Two-column totals layout */
+  .totals-layout { display: flex; gap: 28px; align-items: flex-start; margin-top: 20px; }
+  .totals-layout .usd-block { flex: 1; }
+  .totals-layout .sgd-block { flex: 1; }
+  .block-header { background: #eee; padding: 6px 14px; font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: #666; font-weight: 700; margin-bottom: 0; }
+
+  /* Payment & notes */
+  .payment-section { margin-top: 28px; display: flex; gap: 28px; }
+  .payment-box { flex: 1; border: 1px solid #ddd; padding: 16px 18px; }
+  .payment-box h4 { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: #c0392b; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid #f0cece; font-family: Arial, sans-serif; }
+  .payment-box p { font-size: 11.5px; color: #444; line-height: 1.8; font-family: Arial, sans-serif; }
+  .payment-box .pk { color: #999; font-size: 10px; }
+
+  /* Signatures */
+  .sig-section { margin-top: 28px; display: flex; justify-content: flex-end; }
+  .sig-box { width: 220px; text-align: center; }
+  .sig-line { border-top: 1px solid #aaa; margin-top: 40px; padding-top: 6px; font-size: 11px; color: #666; font-family: Arial, sans-serif; }
+
+  /* Footer */
+  .footer { border-top: 3px double #c0392b; padding: 12px 44px; display: flex; justify-content: space-between; font-size: 10px; color: #888; font-family: Arial, sans-serif; }
+  .bottom-bar { background: #c0392b; height: 6px; }
+
+  @media print { body { background: #fff; } .page { box-shadow: none; margin: 0; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top-bar"></div>
+
+  <!-- Header -->
+  <div class="header">
+    <div>
+      <div class="company-cn">深圳微组件有限公司</div>
+      <div class="company-en">SHENZHEN MICRO COMPONENTS CO., LTD</div>
+      <div class="company-addr">
+        深圳市南山区科技园南区粤兴三道9号<br>
+        <span class="cn-addr">9 Yuexing 3rd Road, Hi-Tech Park South, Nanshan District</span><br>
+        Shenzhen, Guangdong 518057, P.R. China<br>
+        Tel: +86-755-8832-6600 &nbsp;|&nbsp; Fax: +86-755-8832-6601<br>
+        Email: export@szmicro.com.cn &nbsp;|&nbsp; Web: www.szmicro.com.cn
+      </div>
+    </div>
+    <div class="invoice-title-box">
+      <div class="title-cn">商业发票</div>
+      <div class="title-en">COMMERCIAL INVOICE</div>
+      <div class="inv-ref">
+        <span class="ref-label">Invoice No: </span><span class="ref-val">SMC-2025-301</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info grid -->
+  <div class="info-grid">
+    <div class="info-left">
+      <div class="label">Bill To / 买方</div>
+      <div class="value buyer-name">Meridian Trading Pte Ltd</div>
+      <div class="value" style="font-size:12px; font-weight:400; color:#444;">
+        3 Changi Business Park Central 2, #08-17<br>
+        Honeywell Building, Singapore 486030<br>
+        Tel: +65 6291 8800<br>
+        UEN: 201829043C
+      </div>
+    </div>
+    <div class="info-right">
+      <div class="label">Invoice Date</div>
+      <div class="value">09 July 2025</div>
+      <div class="label">Payment Terms</div>
+      <div class="value">Net 30 Days from Invoice Date</div>
+      <div class="label">Incoterms</div>
+      <div class="value">FOB Shenzhen</div>
+      <div class="label">Our Reference</div>
+      <div class="value" style="font-size:12px;">SMC-PO-MT-2025-301</div>
+    </div>
+  </div>
+
+  <div class="body">
+    <!-- Items table -->
+    <table class="items-table">
+      <thead>
+        <tr>
+          <th style="width:36px">No.</th>
+          <th>Part Description &amp; Specifications</th>
+          <th class="center" style="width:70px">HS Code</th>
+          <th class="center" style="width:65px">Qty</th>
+          <th class="right" style="width:100px">Unit Price<br>(USD)</th>
+          <th class="right" style="width:110px">Amount<br>(USD)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>
+            <div class="item-name">N-Channel MOSFET Transistor — IRF3205</div>
+            <div class="item-spec">
+              V<sub>DS</sub>: 55V, I<sub>D</sub>: 110A, RDS(on): 8mΩ&nbsp;|&nbsp;TO-220 Package<br>
+              Mfr: International Rectifier equiv.&nbsp;|&nbsp;Part: SMC-MOSFET-3205<br>
+              RoHS / REACH Compliant
+            </div>
+          </td>
+          <td class="center">8541.21</td>
+          <td class="center">10,000</td>
+          <td class="right">USD 2.80</td>
+          <td class="right">USD 28,000.00</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>
+            <div class="item-name">Electrolytic Capacitor — 100µF 50V</div>
+            <div class="item-spec">
+              Tolerance: ±20%&nbsp;|&nbsp;105°C rated&nbsp;|&nbsp;Through-hole, radial lead<br>
+              Part: SMC-CAP-100UF-50V&nbsp;|&nbsp;Bulk packed, 500 pcs/bag
+            </div>
+          </td>
+          <td class="center">8532.22</td>
+          <td class="center">5,000</td>
+          <td class="right">USD 1.20</td>
+          <td class="right">USD 6,000.00</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="5" style="text-align:right; color:#888; font-size:11px; padding-right:12px;">Subtotal (USD)</td>
+          <td class="right" style="font-weight:700; font-size:13px;">USD 34,000.00</td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <!-- Totals layout -->
+    <div class="totals-layout">
+      <div class="usd-block">
+        <div class="block-header">Invoice Total (Original Currency)</div>
+        <div class="totals-block">
+          <table>
+            <tr>
+              <td class="t-label">Merchandise Total</td>
+              <td class="t-value">USD 34,000.00</td>
+            </tr>
+            <tr>
+              <td class="t-label">Freight &amp; Insurance</td>
+              <td class="t-value">USD 0.00 (Buyer's account)</td>
+            </tr>
+            <tr class="grand-total">
+              <td>TOTAL INVOICE AMOUNT</td>
+              <td style="text-align:right;">USD 34,000.00</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+      <div class="sgd-block">
+        <div class="block-header">SGD Equivalent (For Reference)</div>
+        <div class="totals-block">
+          <table>
+            <tr class="fx-row">
+              <td class="t-label">Exchange Rate Applied<br><span class="fx-note">Rate as of invoice date, MAS reference</span></td>
+              <td class="t-value">1 USD = 1.358 SGD</td>
+            </tr>
+            <tr>
+              <td class="t-label">USD 34,000.00 ×&thinsp;1.358</td>
+              <td class="t-value">SGD 46,172.00</td>
+            </tr>
+            <tr class="grand-total">
+              <td>TOTAL (SGD EQUIVALENT)</td>
+              <td style="text-align:right;">SGD 46,172.00</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment & Notes -->
+    <div class="payment-section">
+      <div class="payment-box">
+        <h4>Bank / Wire Transfer Details</h4>
+        <p>
+          <span class="pk">Beneficiary:</span> Shenzhen Micro Components Co., Ltd<br>
+          <span class="pk">Bank:</span> Bank of China, Shenzhen Branch<br>
+          <span class="pk">Account No (USD):</span> 763290083710<br>
+          <span class="pk">SWIFT Code:</span> BKCHCNBJ510<br>
+          <span class="pk">Bank Address:</span> 33 Renmin South Rd, Luohu, Shenzhen<br>
+          <span class="pk">Intermediary Bank:</span> Bank of China (HK), SWIFT: BKCHHKHH
+        </p>
+      </div>
+      <div class="payment-box">
+        <h4>Terms &amp; Conditions</h4>
+        <p>
+          Payment due <strong>30 days</strong> from invoice date (by 08 Aug 2025).<br>
+          All bank charges outside China are for buyer's account.<br>
+          Goods are shipped as per Purchase Order MT-PO-2025-0089.<br>
+          Any dispute must be raised within 7 days of delivery.<br>
+          This invoice is governed by Shenzhen arbitration.
+        </p>
+      </div>
+    </div>
+
+    <!-- Signature -->
+    <div class="sig-section">
+      <div class="sig-box">
+        <div class="sig-line">
+          Authorised Signatory<br>
+          Shenzhen Micro Components Co., Ltd<br>
+          <strong>Zhang Wei</strong> — Export Sales Manager
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /body -->
+
+  <div class="footer">
+    <span>深圳微组件有限公司 &nbsp;|&nbsp; 统一社会信用代码: 91440300MA5FXXXXX &nbsp;|&nbsp; VAT No: 914403009XXXXXXX</span>
+    <span>Page 1 of 1</span>
+  </div>
+  <div class="bottom-bar"></div>
+</div>
+</body>
+</html>

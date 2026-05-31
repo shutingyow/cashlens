@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invoice SP-2025-441 — SG Parts Supply Pte Ltd</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; color: #2c2c2c; background: #f4f6f9; }
+  .page { background: #fff; max-width: 800px; margin: 30px auto; box-shadow: 0 2px 20px rgba(0,0,0,0.10); }
+
+  /* Header */
+  .header { background: #0f2b5b; padding: 36px 48px 28px; color: #fff; display: flex; justify-content: space-between; align-items: flex-start; }
+  .logo-area h1 { font-size: 22px; font-weight: 700; letter-spacing: 0.5px; }
+  .logo-area p { font-size: 11px; color: #a8bdd8; margin-top: 4px; }
+  .invoice-badge { text-align: right; }
+  .invoice-badge .label { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: #a8bdd8; }
+  .invoice-badge .inv-num { font-size: 26px; font-weight: 300; color: #fff; margin-top: 4px; letter-spacing: 1px; }
+
+  /* Meta bar */
+  .meta-bar { background: #162f5e; display: flex; padding: 14px 48px; gap: 48px; }
+  .meta-item { color: #cdd8ea; }
+  .meta-item .key { font-size: 9px; text-transform: uppercase; letter-spacing: 1.5px; color: #7a9cc4; margin-bottom: 3px; }
+  .meta-item .val { font-size: 12px; color: #e8eef7; font-weight: 600; }
+
+  /* Body */
+  .body { padding: 40px 48px; }
+
+  /* Parties */
+  .parties { display: flex; gap: 48px; margin-bottom: 36px; }
+  .party { flex: 1; }
+  .party .party-label { font-size: 9px; text-transform: uppercase; letter-spacing: 2px; color: #7a9cc4; margin-bottom: 8px; font-weight: 700; }
+  .party h2 { font-size: 14px; font-weight: 700; color: #0f2b5b; margin-bottom: 4px; }
+  .party p { font-size: 12px; color: #555; line-height: 1.7; }
+  .party .reg { font-size: 11px; color: #888; margin-top: 6px; }
+
+  .divider { border: none; border-top: 1px solid #e8edf5; margin: 0 0 32px; }
+
+  /* Table */
+  .items-table { width: 100%; border-collapse: collapse; margin-bottom: 28px; }
+  .items-table thead tr { background: #0f2b5b; color: #fff; }
+  .items-table thead th { padding: 10px 14px; text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+  .items-table thead th:last-child, .items-table thead th:nth-child(2),
+  .items-table thead th:nth-child(3) { text-align: right; }
+  .items-table tbody tr { border-bottom: 1px solid #edf0f5; }
+  .items-table tbody tr:hover { background: #f7f9fc; }
+  .items-table tbody td { padding: 13px 14px; vertical-align: top; }
+  .items-table tbody td:last-child, .items-table tbody td:nth-child(2),
+  .items-table tbody td:nth-child(3) { text-align: right; }
+  .item-desc { font-weight: 600; color: #1a2e50; font-size: 13px; }
+  .item-sub { font-size: 11px; color: #888; margin-top: 2px; }
+
+  /* Totals */
+  .totals-wrap { display: flex; justify-content: flex-end; }
+  .totals-table { width: 280px; }
+  .totals-table tr td { padding: 6px 0; font-size: 13px; color: #444; }
+  .totals-table tr td:last-child { text-align: right; font-weight: 500; }
+  .totals-table .sep td { border-top: 1px solid #dde3ef; padding-top: 10px; }
+  .totals-table .gst-row td { color: #555; }
+  .totals-table .total-row td { font-size: 16px; font-weight: 700; color: #0f2b5b; padding-top: 10px; border-top: 2px solid #0f2b5b; }
+
+  /* Bank details */
+  .bank-section { margin-top: 36px; border-top: 1px solid #e8edf5; padding-top: 24px; display: flex; gap: 48px; }
+  .bank-section .bank-col { flex: 1; }
+  .section-title { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: #7a9cc4; font-weight: 700; margin-bottom: 10px; }
+  .bank-section p { font-size: 12px; color: #555; line-height: 1.8; }
+  .bank-section .bank-key { color: #888; font-size: 11px; }
+
+  /* Footer */
+  .footer { background: #0f2b5b; color: #a8bdd8; text-align: center; padding: 14px 48px; font-size: 10px; letter-spacing: 0.5px; }
+  .stamp { display: inline-block; border: 2px solid #2ecc71; color: #2ecc71; font-size: 10px; font-weight: 700; letter-spacing: 2px; padding: 4px 12px; text-transform: uppercase; transform: rotate(-8deg); margin-top: 16px; opacity: 0.75; }
+
+  @media print { body { background: #fff; } .page { box-shadow: none; margin: 0; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo-area">
+      <h1>SG PARTS SUPPLY PTE LTD</h1>
+      <p>Electronic Components &amp; Industrial Parts Distributor</p>
+    </div>
+    <div class="invoice-badge">
+      <div class="label">Tax Invoice</div>
+      <div class="inv-num">SP-2025-441</div>
+    </div>
+  </div>
+
+  <!-- Meta bar -->
+  <div class="meta-bar">
+    <div class="meta-item">
+      <div class="key">Invoice Date</div>
+      <div class="val">05 June 2025</div>
+    </div>
+    <div class="meta-item">
+      <div class="key">Due Date</div>
+      <div class="val">19 June 2025</div>
+    </div>
+    <div class="meta-item">
+      <div class="key">Payment Terms</div>
+      <div class="val">Net 14 Days</div>
+    </div>
+    <div class="meta-item">
+      <div class="key">Currency</div>
+      <div class="val">SGD</div>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- Parties -->
+    <div class="parties">
+      <div class="party">
+        <div class="party-label">From (Supplier)</div>
+        <h2>SG Parts Supply Pte Ltd</h2>
+        <p>
+          18 Tuas View Circuit, #05-22<br>
+          Tuas Industrial Estate<br>
+          Singapore 637533
+        </p>
+        <p class="reg">
+          UEN: 201734291K<br>
+          GST Reg: M90372847G<br>
+          Tel: +65 6852 4400 &nbsp;|&nbsp; Fax: +65 6852 4401<br>
+          Email: accounts@sgpartssupply.com.sg
+        </p>
+      </div>
+      <div class="party">
+        <div class="party-label">Bill To (Customer)</div>
+        <h2>Meridian Trading Pte Ltd</h2>
+        <p>
+          3 Changi Business Park Central 2<br>
+          #08-17, Honeywell Building<br>
+          Singapore 486030
+        </p>
+        <p class="reg">
+          UEN: 201829043C<br>
+          GST Reg: M90458312L<br>
+          Attn: Ms. Priya Nair, Accounts Payable<br>
+          Email: ap@meridiantrading.com.sg
+        </p>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Items table -->
+    <table class="items-table">
+      <thead>
+        <tr>
+          <th style="width:40px">#</th>
+          <th>Description</th>
+          <th style="width:70px">Qty</th>
+          <th style="width:100px">Unit Price</th>
+          <th style="width:110px">Amount (SGD)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>
+            <div class="item-desc">PCB Connectors — 2.54mm Pitch, 10-Pin</div>
+            <div class="item-sub">Part No: SGPS-CON-254-10P &nbsp;|&nbsp; Lead-free RoHS compliant</div>
+          </td>
+          <td>500</td>
+          <td>SGD 8.50</td>
+          <td>SGD 4,250.00</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>
+            <div class="item-desc">Copper Wire Spool — 22 AWG, 100m</div>
+            <div class="item-sub">Part No: SGPS-CWS-22AWG &nbsp;|&nbsp; Bare tinned copper, industrial grade</div>
+          </td>
+          <td>20</td>
+          <td>SGD 195.00</td>
+          <td>SGD 3,900.00</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Totals -->
+    <div class="totals-wrap">
+      <table class="totals-table">
+        <tr>
+          <td>Subtotal</td>
+          <td>SGD 9,150.00</td>
+        </tr>
+        <tr class="gst-row">
+          <td>GST (9%)</td>
+          <td>SGD 823.50</td>
+        </tr>
+        <tr class="sep total-row">
+          <td>Total Payable</td>
+          <td>SGD 9,973.50</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Bank details -->
+    <div class="bank-section">
+      <div class="bank-col">
+        <div class="section-title">Payment Instructions</div>
+        <p>
+          <span class="bank-key">Bank:</span> DBS Bank Ltd, Singapore<br>
+          <span class="bank-key">Account Name:</span> SG Parts Supply Pte Ltd<br>
+          <span class="bank-key">Account No:</span> 003-1-234567<br>
+          <span class="bank-key">Bank Code:</span> 7171 &nbsp;|&nbsp; <span class="bank-key">Branch:</span> 003<br>
+          <span class="bank-key">SWIFT:</span> DBSSSGSG<br>
+          <span class="bank-key">PayNow UEN:</span> 201734291K
+        </p>
+      </div>
+      <div class="bank-col">
+        <div class="section-title">Notes &amp; Terms</div>
+        <p>
+          Payment due by <strong>19 June 2025</strong>. Late payments are subject to interest charges of 1.5% per month.<br><br>
+          Please quote invoice number <strong>SP-2025-441</strong> in all payment references.<br><br>
+          Goods remain the property of SG Parts Supply Pte Ltd until payment is received in full.
+        </p>
+        <div class="stamp">Pending Payment</div>
+      </div>
+    </div>
+
+  </div><!-- /body -->
+
+  <div class="footer">
+    SG Parts Supply Pte Ltd &nbsp;|&nbsp; UEN 201734291K &nbsp;|&nbsp; GST Reg M90372847G &nbsp;|&nbsp; This is a computer-generated document. No signature required.
+  </div>
+
+</div>
+</body>
+</html>

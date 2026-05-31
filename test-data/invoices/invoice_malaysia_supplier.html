@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invoice KLC-0134 — KL Components Sdn Bhd</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Calibri, Arial, sans-serif; font-size: 13px; color: #222; background: #eaf2f5; }
+  .page { background: #fff; max-width: 800px; margin: 30px auto; box-shadow: 0 1px 18px rgba(0,80,100,0.13); }
+
+  /* Top stripe */
+  .top-stripe { height: 8px; background: linear-gradient(90deg, #006c7a 60%, #00a3b5 100%); }
+
+  /* Header */
+  .header { padding: 30px 44px 22px; display: flex; justify-content: space-between; align-items: flex-start; }
+  .logo-wrap { display: flex; align-items: flex-start; gap: 14px; }
+  .logo-icon { width: 52px; height: 52px; background: #006c7a; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 22px; font-weight: 900; letter-spacing: -1px; flex-shrink: 0; }
+  .logo-text h1 { font-size: 18px; color: #006c7a; font-weight: 800; letter-spacing: 0.3px; line-height: 1.2; }
+  .logo-text .tagline { font-size: 10px; color: #888; margin-top: 2px; text-transform: uppercase; letter-spacing: 1px; }
+  .logo-text .reg-info { font-size: 10.5px; color: #555; margin-top: 8px; line-height: 1.6; }
+
+  .inv-box { text-align: right; }
+  .inv-box .inv-label { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #006c7a; font-weight: 700; }
+  .inv-box .inv-num { font-size: 28px; font-weight: 300; color: #006c7a; margin: 4px 0; }
+  .inv-box .inv-type { background: #006c7a; color: #fff; display: inline-block; font-size: 10px; padding: 3px 10px; letter-spacing: 1.5px; text-transform: uppercase; border-radius: 2px; }
+
+  /* Date bar */
+  .date-bar { background: #f0f9fa; border-top: 1px solid #b8e0e5; border-bottom: 1px solid #b8e0e5; padding: 12px 44px; display: flex; gap: 40px; }
+  .date-item .key { font-size: 9px; text-transform: uppercase; letter-spacing: 1.5px; color: #00a3b5; font-weight: 700; }
+  .date-item .val { font-size: 12.5px; color: #1a3f45; font-weight: 600; margin-top: 2px; }
+
+  /* Parties */
+  .parties-section { padding: 22px 44px; display: flex; gap: 0; border-bottom: 1px solid #e0eff2; }
+  .from-col { flex: 1; padding-right: 28px; border-right: 1px solid #d8edf0; }
+  .to-col { flex: 1; padding-left: 28px; }
+  .col-label { font-size: 9px; text-transform: uppercase; letter-spacing: 2px; color: #006c7a; font-weight: 700; margin-bottom: 8px; }
+  .party-name { font-size: 14px; font-weight: 700; color: #006c7a; margin-bottom: 4px; }
+  .party-detail { font-size: 12px; color: #444; line-height: 1.75; }
+  .party-detail .reg-line { color: #888; font-size: 11px; margin-top: 5px; }
+
+  /* Body */
+  .body { padding: 28px 44px; }
+
+  /* Table */
+  .items-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+  .items-table thead tr { background: #006c7a; color: #fff; }
+  .items-table thead th { padding: 9px 13px; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 600; }
+  .items-table thead th.r { text-align: right; }
+  .items-table tbody tr { border-bottom: 1px solid #e8f3f5; }
+  .items-table tbody tr:nth-child(even) { background: #f5fcfd; }
+  .items-table tbody td { padding: 12px 13px; }
+  .items-table tbody td.r { text-align: right; }
+  .item-name { font-weight: 600; color: #1a3f45; }
+  .item-sub { font-size: 10.5px; color: #7aa8b0; margin-top: 2px; }
+
+  /* Totals */
+  .totals-area { display: flex; justify-content: flex-end; }
+  .totals-inner { width: 300px; }
+  .tot-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 12.5px; color: #444; border-bottom: 1px solid #e8f3f5; }
+  .tot-row .lbl { color: #555; }
+  .tot-row .amt { font-weight: 500; }
+  .tot-row.sst { color: #c07000; }
+  .tot-row.sst .lbl, .tot-row.sst .amt { color: #c07000; }
+  .tot-row.sst-note { font-size: 10px; color: #bbb; padding: 2px 0 6px; border-bottom: none; justify-content: flex-end; }
+  .tot-row.grand { background: #006c7a; color: #fff; padding: 10px 12px; border-radius: 3px; border-bottom: none; }
+  .tot-row.grand .lbl, .tot-row.grand .amt { color: #fff; font-size: 15px; font-weight: 700; }
+  .fx-box { margin-top: 16px; background: #f0f9fa; border-left: 3px solid #00a3b5; padding: 12px 16px; border-radius: 0 4px 4px 0; }
+  .fx-box .fx-title { font-size: 9px; text-transform: uppercase; letter-spacing: 1.5px; color: #00a3b5; font-weight: 700; margin-bottom: 6px; }
+  .fx-box .fx-line { font-size: 12px; color: #1a3f45; line-height: 1.7; }
+  .fx-box .fx-total { font-size: 14px; font-weight: 700; color: #006c7a; margin-top: 4px; }
+
+  /* Bank & Notes */
+  .bottom-section { margin-top: 28px; display: flex; gap: 24px; border-top: 1px solid #d8edf0; padding-top: 24px; }
+  .bank-box { flex: 1; }
+  .notes-box { flex: 1; }
+  .box-title { font-size: 9.5px; text-transform: uppercase; letter-spacing: 2px; color: #006c7a; font-weight: 700; margin-bottom: 10px; }
+  .bank-line { font-size: 12px; color: #444; line-height: 1.8; }
+  .bank-line .bk { color: #999; font-size: 10.5px; }
+  .notes-text { font-size: 11.5px; color: #555; line-height: 1.75; }
+  .sst-notice { margin-top: 10px; font-size: 10.5px; color: #c07000; background: #fff8e6; padding: 8px 12px; border: 1px solid #ffe0a0; border-radius: 3px; }
+
+  /* Footer */
+  .footer { background: #006c7a; color: #a8d8de; text-align: center; font-size: 10px; padding: 12px 44px; letter-spacing: 0.5px; }
+  .bot-stripe { height: 4px; background: #00a3b5; }
+
+  @media print { body { background: #fff; } .page { box-shadow: none; margin: 0; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top-stripe"></div>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo-wrap">
+      <div class="logo-icon">KLC</div>
+      <div class="logo-text">
+        <h1>KL COMPONENTS SDN BHD</h1>
+        <div class="tagline">Electronic Components Specialist</div>
+        <div class="reg-info">
+          Co. Reg: 199801245-W &nbsp;|&nbsp; SST Reg: B10-2001-10000345<br>
+          No. 12, Jalan Teknologi 3/1, Taman Sains Selangor<br>
+          Kota Damansara, 47810 Petaling Jaya, Selangor, Malaysia<br>
+          Tel: +603-6140 8800 &nbsp;|&nbsp; Email: billing@klcomponents.com.my
+        </div>
+      </div>
+    </div>
+    <div class="inv-box">
+      <div class="inv-label">Invoice</div>
+      <div class="inv-num">KLC-0134</div>
+      <div class="inv-type">Tax Invoice</div>
+    </div>
+  </div>
+
+  <!-- Date bar -->
+  <div class="date-bar">
+    <div class="date-item">
+      <div class="key">Invoice Date</div>
+      <div class="val">26 June 2025</div>
+    </div>
+    <div class="date-item">
+      <div class="key">Due Date</div>
+      <div class="val">15 July 2025</div>
+    </div>
+    <div class="date-item">
+      <div class="key">Terms</div>
+      <div class="val">Net 19 Days</div>
+    </div>
+    <div class="date-item">
+      <div class="key">Currency</div>
+      <div class="val">MYR (Malaysian Ringgit)</div>
+    </div>
+    <div class="date-item">
+      <div class="key">Our Ref</div>
+      <div class="val">SO-KLC-2025-0134</div>
+    </div>
+  </div>
+
+  <!-- Parties -->
+  <div class="parties-section">
+    <div class="from-col">
+      <div class="col-label">Supplier</div>
+      <div class="party-name">KL Components Sdn Bhd</div>
+      <div class="party-detail">
+        No. 12, Jalan Teknologi 3/1<br>
+        Taman Sains Selangor, Kota Damansara<br>
+        47810 Petaling Jaya, Selangor<br>
+        MALAYSIA
+        <div class="reg-line">
+          Co. Reg: 199801245-W<br>
+          SST Registration: B10-2001-10000345
+        </div>
+      </div>
+    </div>
+    <div class="to-col">
+      <div class="col-label">Bill To / Ship To</div>
+      <div class="party-name">Meridian Trading Pte Ltd</div>
+      <div class="party-detail">
+        3 Changi Business Park Central 2<br>
+        #08-17, Honeywell Building<br>
+        Singapore 486030<br>
+        SINGAPORE
+        <div class="reg-line">
+          UEN: 201829043C<br>
+          GST Reg (SG): M90458312L<br>
+          Contact: Ms. Priya Nair &nbsp;|&nbsp; +65 6291 8800
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body">
+    <!-- Items Table -->
+    <table class="items-table">
+      <thead>
+        <tr>
+          <th style="width:36px">No.</th>
+          <th>Item Description</th>
+          <th style="width:75px">Part No.</th>
+          <th class="r" style="width:75px">Qty</th>
+          <th class="r" style="width:100px">Unit (MYR)</th>
+          <th class="r" style="width:110px">Amount (MYR)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>
+            <div class="item-name">Resistor Packs — 1/4W, Mixed Values (E24 series)</div>
+            <div class="item-sub">100 pcs per pack, assorted 1Ω–1MΩ &nbsp;|&nbsp; Carbon film, ±5% tolerance &nbsp;|&nbsp; RoHS</div>
+          </td>
+          <td>KLC-RES-E24</td>
+          <td class="r">10,000</td>
+          <td class="r">MYR 1.20</td>
+          <td class="r">MYR 12,000.00</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>
+            <div class="item-name">IC Chips — LM358 Dual Op-Amp (DIP-8)</div>
+            <div class="item-sub">Operating voltage: 3V–32V &nbsp;|&nbsp; Industry-standard pinout &nbsp;|&nbsp; Tube packed, 25 pcs/tube</div>
+          </td>
+          <td>KLC-IC-LM358</td>
+          <td class="r">200</td>
+          <td class="r">MYR 85.00</td>
+          <td class="r">MYR 17,000.00</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Totals -->
+    <div class="totals-area">
+      <div class="totals-inner">
+        <div class="tot-row">
+          <span class="lbl">Subtotal</span>
+          <span class="amt">MYR 29,000.00</span>
+        </div>
+        <div class="tot-row sst">
+          <span class="lbl">Sales and Service Tax (SST 10%)</span>
+          <span class="amt">MYR 0.00</span>
+        </div>
+        <div class="tot-row sst-note">SST exempted — export sale to non-SST registered foreign buyer</div>
+        <div class="tot-row grand">
+          <span class="lbl">TOTAL (MYR)</span>
+          <span class="amt">MYR 29,000.00</span>
+        </div>
+
+        <!-- FX box -->
+        <div class="fx-box">
+          <div class="fx-title">Singapore Dollar Equivalent</div>
+          <div class="fx-line">
+            Exchange Rate: <strong>1 MYR = 0.293 SGD</strong><br>
+            (Bank Negara reference rate, 26 Jun 2025)<br>
+            MYR 29,000.00 &times; 0.293 =
+          </div>
+          <div class="fx-total">SGD 8,497.00</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom section -->
+    <div class="bottom-section">
+      <div class="bank-box">
+        <div class="box-title">Payment Details</div>
+        <div class="bank-line">
+          <span class="bk">Beneficiary:</span> KL Components Sdn Bhd<br>
+          <span class="bk">Bank:</span> Maybank (Malayan Banking Berhad)<br>
+          <span class="bk">Branch:</span> PJ Kota Damansara<br>
+          <span class="bk">Account No:</span> 5122-3456-7890<br>
+          <span class="bk">SWIFT/BIC:</span> MBBEMYKL<br>
+          <span class="bk">Bank Address:</span> Ground Floor, No.1 Jalan SS22/23<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Damansara Jaya, Petaling Jaya<br>
+          <span class="bk">Intermediary:</span> Deutsche Bank NYC, SWIFT: BKTRUS33
+        </div>
+      </div>
+      <div class="notes-box">
+        <div class="box-title">Remarks &amp; Terms</div>
+        <div class="notes-text">
+          Payment due by <strong>15 July 2025</strong>. Please transfer in MYR. SGD equivalent shown for buyer's reference only — actual payment to be made in MYR 29,000.00.<br><br>
+          Quote reference <strong>KLC-0134</strong> in payment details.<br><br>
+          Goods dispatched via Pos Laju Express. Tracking: MY24PJ-0099341. Expected delivery: 5–7 working days.
+        </div>
+        <div class="sst-notice">
+          SST Notice: This supply is zero-rated for export under Malaysia's Sales Tax Act 2018. No SST is charged on this invoice.
+        </div>
+      </div>
+    </div>
+  </div><!-- /body -->
+
+  <div class="footer">
+    KL Components Sdn Bhd &nbsp;|&nbsp; Co. Reg: 199801245-W &nbsp;|&nbsp; SST Reg: B10-2001-10000345 &nbsp;|&nbsp; This is a system-generated invoice. No wet signature required.
+  </div>
+  <div class="bot-stripe"></div>
+</div>
+</body>
+</html>
