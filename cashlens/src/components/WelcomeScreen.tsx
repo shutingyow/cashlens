@@ -1,4 +1,5 @@
 import { Upload, FileText, PenLine, TrendingUp, Bell, GitBranch } from "lucide-react";
+import { useT } from "../i18n";
 
 interface Props {
   companyName: string;
@@ -9,6 +10,7 @@ interface Props {
 
 // Placeholder chart — neutral bars showing the shape of a forecast without fake numbers
 function PlaceholderChart() {
+  const t = useT();
   // Heights represent a realistic-looking but clearly placeholder forecast shape
   const bars = [72, 65, 58, 70, 55, 48, 52, 61, 74, 80, 76, 85, 78];
 
@@ -37,8 +39,8 @@ function PlaceholderChart() {
         {/* Overlay message */}
         <div className="absolute inset-0 flex items-center justify-center rounded-2xl bg-white/60 backdrop-blur-[2px]">
           <div className="text-center px-6">
-            <p className="text-sm font-semibold text-slate-700">Your 13-week forecast</p>
-            <p className="text-xs text-slate-400 mt-1">will appear here once you import your data</p>
+            <p className="text-sm font-semibold text-slate-700">{t("welcome.chartPlaceholderTitle")}</p>
+            <p className="text-xs text-slate-400 mt-1">{t("welcome.chartPlaceholderSub")}</p>
           </div>
         </div>
       </div>
@@ -47,6 +49,7 @@ function PlaceholderChart() {
 }
 
 export default function WelcomeScreen({ companyName, onImport, onScan, onManual }: Props) {
+  const t = useT();
   return (
     <div className="max-w-lg mx-auto px-4 py-8 md:px-8 md:py-12 space-y-8">
 
@@ -56,10 +59,10 @@ export default function WelcomeScreen({ companyName, onImport, onScan, onManual 
           {companyName}
         </p>
         <h1 className="text-2xl font-bold text-slate-900 leading-tight">
-          See your cash position<br />for the next 13 weeks.
+          {t("welcome.headline")}
         </h1>
         <p className="text-slate-500 text-sm leading-relaxed">
-          Import your bank statement or transactions to get your forecast, automatic shortfall alerts, and scenario modelling — in under two minutes.
+          {t("welcome.sub")}
         </p>
       </div>
 
@@ -69,9 +72,9 @@ export default function WelcomeScreen({ companyName, onImport, onScan, onManual 
       {/* Feature chips */}
       <div className="flex flex-wrap gap-2">
         {[
-          { icon: TrendingUp, label: "13-week forecast" },
-          { icon: Bell, label: "Automatic alerts" },
-          { icon: GitBranch, label: "Scenario modelling" },
+          { icon: TrendingUp, label: t("welcome.feature1") },
+          { icon: Bell, label: t("welcome.feature2") },
+          { icon: GitBranch, label: t("welcome.feature3") },
         ].map(({ icon: Icon, label }) => (
           <span
             key={label}
@@ -90,7 +93,7 @@ export default function WelcomeScreen({ companyName, onImport, onScan, onManual 
           className="w-full flex items-center justify-center gap-2.5 py-3.5 bg-[#1e293b] text-white rounded-xl text-sm font-semibold hover:bg-[#334155] transition-colors"
         >
           <Upload size={16} />
-          Import a CSV or bank statement
+          {t("welcome.importCta")}
         </button>
 
         {/* Secondary options */}
@@ -100,20 +103,20 @@ export default function WelcomeScreen({ companyName, onImport, onScan, onManual 
             className="flex items-center justify-center gap-2 py-3 bg-white border border-slate-200 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition-colors"
           >
             <FileText size={15} className="text-slate-400" />
-            Scan an invoice
+            {t("welcome.scanInvoice")}
           </button>
           <button
             onClick={onManual}
             className="flex items-center justify-center gap-2 py-3 bg-white border border-slate-200 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition-colors"
           >
             <PenLine size={15} className="text-slate-400" />
-            Enter manually
+            {t("welcome.enterManually")}
           </button>
         </div>
       </div>
 
       <p className="text-xs text-slate-400 text-center">
-        Your data is private and never shared. You can clear it at any time.
+        {t("welcome.privacy")}
       </p>
     </div>
   );

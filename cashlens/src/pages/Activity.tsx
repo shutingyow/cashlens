@@ -11,6 +11,7 @@ import {
   RefreshCw,
 } from "lucide-react";
 import { formatSGD } from "../lib/format";
+import { useT } from "../i18n";
 
 type EventType =
   | "import_completed"
@@ -23,49 +24,49 @@ type EventType =
 
 const EVENT_CONFIG: Record<
   EventType,
-  { icon: React.ElementType; bg: string; iconColor: string; label: string }
+  { icon: React.ElementType; bg: string; iconColor: string; labelKey: string }
 > = {
   import_completed: {
     icon: Upload,
     bg: "bg-emerald-50",
     iconColor: "text-emerald-600",
-    label: "Import",
+    labelKey: "activity.importCompleted",
   },
   import_reversed: {
     icon: RotateCcw,
     bg: "bg-amber-50",
     iconColor: "text-amber-600",
-    label: "Reversed",
+    labelKey: "activity.importReversed",
   },
   transaction_added: {
     icon: Plus,
     bg: "bg-blue-50",
     iconColor: "text-blue-600",
-    label: "Transaction",
+    labelKey: "activity.transactionAdded",
   },
   duplicates_removed: {
     icon: Trash2,
     bg: "bg-slate-50",
     iconColor: "text-slate-500",
-    label: "Dedup",
+    labelKey: "activity.duplicatesRemoved",
   },
   alert_triggered: {
     icon: Bell,
     bg: "bg-red-50",
     iconColor: "text-red-500",
-    label: "Alert",
+    labelKey: "activity.alertTriggered",
   },
   alert_dismissed: {
     icon: BellOff,
     bg: "bg-slate-50",
     iconColor: "text-slate-500",
-    label: "Dismissed",
+    labelKey: "activity.alertDismissed",
   },
   forecast_updated: {
     icon: TrendingDown,
     bg: "bg-violet-50",
     iconColor: "text-violet-600",
-    label: "Forecast",
+    labelKey: "activity.forecastUpdated",
   },
 };
 
@@ -77,14 +78,17 @@ function formatTime(ts: number): string {
   });
 }
 
+const TODAY_KEY = "activity.today";
+const YESTERDAY_KEY = "activity.yesterday";
+
 function formatDate(ts: number): string {
   const d = new Date(ts);
   const today = new Date();
   const yesterday = new Date(today);
   yesterday.setDate(today.getDate() - 1);
 
-  if (d.toDateString() === today.toDateString()) return "Today";
-  if (d.toDateString() === yesterday.toDateString()) return "Yesterday";
+  if (d.toDateString() === today.toDateString()) return TODAY_KEY;
+  if (d.toDateString() === yesterday.toDateString()) return YESTERDAY_KEY;
   return d.toLocaleDateString("en-SG", { day: "numeric", month: "short", year: "numeric" });
 }
 
@@ -106,6 +110,7 @@ interface LogEntry {
 }
 
 export default function Activity() {
+  const t = useT();
   const entries = useQuery(api.activityLog.getActivityLog);
 
   if (entries === undefined) {
@@ -122,9 +127,9 @@ export default function Activity() {
         <div className="w-14 h-14 rounded-2xl bg-slate-100 flex items-center justify-center mx-auto mb-4">
           <RefreshCw size={24} className="text-slate-400" />
         </div>
-        <h1 className="text-lg font-bold text-slate-900 mb-2">No activity yet</h1>
+        <h1 className="text-lg font-bold text-slate-900 mb-2">{t("activity.emptyTitle")}</h1>
         <p className="text-sm text-slate-500">
-          Events will appear here as you import data, add transactions, and the forecast updates.
+          {t("activity.emptySub")}
         </p>
       </div>
     );
@@ -145,8 +150,8 @@ export default function Activity() {
   return (
     <div className="max-w-lg mx-auto px-4 py-6 md:px-8 md:py-8">
       <div className="mb-6">
-        <h1 className="text-xl font-bold text-slate-900">Activity Log</h1>
-        <p className="text-sm text-slate-500 mt-0.5">All forecast changes, imports, and alerts</p>
+        <h1 className="text-xl font-bold text-slate-900">{t("activity.title")}</h1>
+        <p className="text-sm text-slate-500 mt-0.5">{t("activity.sub")}</p>
       </div>
 
       <div className="space-y-6">
@@ -155,7 +160,7 @@ export default function Activity() {
             {/* Date header */}
             <div className="flex items-center gap-3 mb-3">
               <span className="text-xs font-semibold uppercase tracking-widest text-slate-400">
-                {group.date}
+                {group.date === TODAY_KEY || group.date === YESTERDAY_KEY ? t(group.date) : group.date}
               </span>
               <div className="flex-1 h-px bg-slate-100" />
             </div>
@@ -198,7 +203,7 @@ export default function Activity() {
                         <div className="flex flex-wrap gap-1.5 mt-1.5">
                           {entry.meta.rowCount !== undefined && (
                             <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">
-                              {entry.meta.rowCount} row{entry.meta.rowCount !== 1 ? "s" : ""}
+                              {entry.meta.rowCount !== 1 ? t("activity.rows", { n: entry.meta.rowCount }) : t("activity.row", { n: entry.meta.rowCount })}
                             </span>
                           )}
                           {entry.meta.weekNumber !== undefined && (
@@ -213,17 +218,17 @@ export default function Activity() {
                           )}
                           {entry.meta.lowestBalance !== undefined && (
                             <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">
-                              Low: {formatSGD(entry.meta.lowestBalance)}
+                              {t("activity.low", { amount: formatSGD(entry.meta.lowestBalance) })}
                             </span>
                           )}
                           {entry.meta.breachWeeks !== undefined && entry.meta.breachWeeks > 0 && (
                             <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-red-50 text-red-600">
-                              {entry.meta.breachWeeks} breach{entry.meta.breachWeeks !== 1 ? "es" : ""}
+                              {entry.meta.breachWeeks !== 1 ? t("activity.breaches", { n: entry.meta.breachWeeks }) : t("activity.breach", { n: entry.meta.breachWeeks })}
                             </span>
                           )}
                           {entry.meta.removed !== undefined && (
                             <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">
-                              {entry.meta.removed} removed
+                              {t("activity.removed", { n: entry.meta.removed })}
                             </span>
                           )}
                         </div>

@@ -8,20 +8,23 @@ import Facilities from "./pages/Facilities";
 import Activity from "./pages/Activity";
 import Billing from "./pages/Billing";
 import SignInPage from "./pages/SignInPage";
+import LanguageSwitcher from "./components/LanguageSwitcher";
 import { useQuery } from "convex/react";
+import { useT } from "./i18n";
 import { api } from "../convex/_generated/api";
 
 function NavBar() {
+  const t = useT();
   const alert = useQuery(api.queries.getActiveAlert);
   const hasAlert = alert != null && !alert.isDismissed;
 
   const navItems = [
-    { to: "/", icon: LayoutDashboard, label: "Dashboard" },
-    { to: "/breakdown", icon: BarChart2, label: "Cash Flow" },
-    { to: "/alert", icon: Bell, label: "Alert", badge: hasAlert },
-    { to: "/facilities", icon: Landmark, label: "Facilities" },
-    { to: "/activity", icon: History, label: "Activity" },
-    { to: "/billing", icon: CreditCard, label: "Billing" },
+    { to: "/", icon: LayoutDashboard, label: t("nav.dashboard") },
+    { to: "/breakdown", icon: BarChart2, label: t("nav.cashflow") },
+    { to: "/alert", icon: Bell, label: t("nav.alert"), badge: hasAlert },
+    { to: "/facilities", icon: Landmark, label: t("nav.facilities") },
+    { to: "/activity", icon: History, label: t("nav.activity") },
+    { to: "/billing", icon: CreditCard, label: t("nav.billing") },
   ];
 
   return (
@@ -57,6 +60,7 @@ function NavBar() {
               </NavLink>
             ))}
           </nav>
+          <LanguageSwitcher variant="nav" />
           <UserButton
             appearance={{
               elements: {

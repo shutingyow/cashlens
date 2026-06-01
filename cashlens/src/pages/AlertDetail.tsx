@@ -2,6 +2,7 @@ import React from "react";
 import { useQuery, useMutation } from "convex/react";
 import { api } from "../../convex/_generated/api";
 import { useNavigate } from "react-router-dom";
+import { useT } from "../i18n";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -131,6 +132,7 @@ function WeekChip({
 }
 
 export default function AlertDetail() {
+  const t = useT();
   const alert = useQuery(api.queries.getActiveAlert);
   const profile = useQuery(api.queries.getCompanyProfile);
   const weeks = useQuery(api.queries.getAllWeeks);
@@ -154,16 +156,16 @@ export default function AlertDetail() {
         <div className="w-16 h-16 rounded-full bg-emerald-50 flex items-center justify-center mx-auto mb-4">
           <CheckCircle2 size={32} className="text-emerald-500" />
         </div>
-        <h1 className="text-xl font-bold text-slate-900 mb-2">No Active Alerts</h1>
+        <h1 className="text-xl font-bold text-slate-900 mb-2">{t("alert.noActiveTitle")}</h1>
         <p className="text-sm text-slate-500 mb-6">
-          Your 13-week cash position looks healthy. We'll notify you if a shortfall is forecast.
+          {t("alert.noActiveSub")}
         </p>
         <button
           onClick={() => navigate("/")}
           className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#1e293b] text-white rounded-xl text-sm font-medium"
         >
           <ChevronLeft size={16} />
-          Back to Dashboard
+          {t("alert.backToDashboard")}
         </button>
       </div>
     );
@@ -231,13 +233,13 @@ export default function AlertDetail() {
             <AlertTriangle size={20} className="text-red-500" />
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-red-500 mb-1">Cash Alert</p>
+            <p className="text-xs font-semibold uppercase tracking-widest text-red-500 mb-1">{t("alert.tag")}</p>
             <h1 className="text-lg font-bold text-red-900 leading-tight">
-              Balance drops to {formatSGD(alert.projectedBalance)} in Week {alert.weekNumber}
+              {t("alert.title", { amount: formatSGD(alert.projectedBalance), n: alert.weekNumber })}
             </h1>
             <p className="text-sm text-red-600 mt-1.5">
-              {formatSGD(shortfall)} below your {formatSGD(threshold)} threshold
-              {breachWeeks.length > 1 && ` · ${breachWeeks.length} weeks affected`}
+              {t("alert.shortfall", { shortfall: formatSGD(shortfall), threshold: formatSGD(threshold) })}
+              {breachWeeks.length > 1 && ` · ${t("alert.weeksAffected", { n: breachWeeks.length })}`}
             </p>
           </div>
         </div>
@@ -247,8 +249,8 @@ export default function AlertDetail() {
       {sortedWeeks.length > 0 && (
         <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-5">
           <div className="flex items-center justify-between mb-3">
-            <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">13-Week Forecast</p>
-            <p className="text-[10px] text-slate-400">Tap a week to view detail</p>
+            <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">{t("alert.forecastTitle")}</p>
+            <p className="text-[10px] text-slate-400">{t("alert.tapWeek")}</p>
           </div>
           <MiniForecaStChart
             weeks={sortedWeeks}
@@ -263,14 +265,14 @@ export default function AlertDetail() {
       <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-5">
         <div className="flex items-center gap-2 mb-3">
           <TrendingDown size={16} className="text-slate-500" />
-          <h2 className="text-sm font-semibold text-slate-700 uppercase tracking-wide">What's Driving This</h2>
+          <h2 className="text-sm font-semibold text-slate-700 uppercase tracking-wide">{t("alert.whatsDriving")}</h2>
         </div>
         <p className="text-sm font-medium text-slate-900 mb-2">{alert.causeTitle}</p>
         <p className="text-sm text-slate-600 leading-relaxed">{alert.causeDetail}</p>
 
         {/* Dynamic context chips — tappable, navigate to Breakdown */}
         <div className="mt-4 space-y-2">
-          <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-400">Key weeks — tap to open</p>
+          <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-400">{t("alert.keyWeeks")}</p>
           <div className="flex flex-wrap gap-2">
             {contextWeeks.map((w) => (
               <WeekChip
@@ -279,9 +281,9 @@ export default function AlertDetail() {
                 balance={w.closingBalance}
                 label={
                   w.weekNumber === worstWeek.weekNumber
-                    ? "lowest point"
+                    ? t("alert.lowestPoint")
                     : w.weekNumber === alert.weekNumber
-                    ? "breach"
+                    ? t("alert.breach")
                     : undefined
                 }
                 status={weekStatus(w.closingBalance)}
@@ -292,7 +294,7 @@ export default function AlertDetail() {
               <WeekChip
                 weekNumber={recoveryWeek.weekNumber}
                 balance={recoveryWeek.closingBalance}
-                label="recovery"
+                label={t("alert.recovery")}
                 status="ok"
                 onClick={() => goToWeek(recoveryWeek.weekNumber)}
               />
@@ -307,15 +309,15 @@ export default function AlertDetail() {
           return (
             <div className="mt-4 grid grid-cols-3 gap-2 pt-3 border-t border-slate-50">
               <div>
-                <p className="text-[10px] text-slate-400 mb-0.5">Week {bw.weekNumber} in</p>
+                <p className="text-[10px] text-slate-400 mb-0.5">{t("alert.weekIn", { n: bw.weekNumber })}</p>
                 <p className="text-xs font-bold text-emerald-600 tabular-nums">{formatSGD(bw.totalInflows)}</p>
               </div>
               <div>
-                <p className="text-[10px] text-slate-400 mb-0.5">Week {bw.weekNumber} out</p>
+                <p className="text-[10px] text-slate-400 mb-0.5">{t("alert.weekOut", { n: bw.weekNumber })}</p>
                 <p className="text-xs font-bold text-slate-700 tabular-nums">{formatSGD(bw.totalOutflows)}</p>
               </div>
               <div>
-                <p className="text-[10px] text-slate-400 mb-0.5">Net</p>
+                <p className="text-[10px] text-slate-400 mb-0.5">{t("alert.net")}</p>
                 <p className={`text-xs font-bold tabular-nums ${net >= 0 ? "text-emerald-600" : "text-red-500"}`}>
                   {net >= 0 ? "+" : ""}{formatSGD(net)}
                 </p>
@@ -327,7 +329,7 @@ export default function AlertDetail() {
 
       {/* Recommended action */}
       <div>
-        <p className="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-3 px-1">First: Chase Receivables</p>
+        <p className="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-3 px-1">{t("alert.firstAction")}</p>
         <div className={`rounded-2xl border p-4 ${actionConfig.color}`}>
           <div className="flex items-start gap-3">
             <div className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 ${actionConfig.badge}`}>
@@ -354,7 +356,7 @@ export default function AlertDetail() {
         return (
           <div>
             <div className="flex items-center justify-between mb-3 px-1">
-              <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">If needed: Draw on credit</p>
+              <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">{t("alert.ifNeeded")}</p>
               <button
                 onClick={() => navigate("/facilities")}
                 className="text-xs text-[#1e293b] font-medium flex items-center gap-1"
@@ -383,7 +385,7 @@ export default function AlertDetail() {
                     </div>
                     <div className="text-right flex-shrink-0">
                       <p className="text-sm font-bold text-emerald-600 tabular-nums">{formatSGD(available)}</p>
-                      <p className="text-[10px] text-slate-400">available</p>
+                      <p className="text-[10px] text-slate-400">{t("common.available")}</p>
                     </div>
                   </button>
                 );
@@ -399,19 +401,19 @@ export default function AlertDetail() {
           onClick={handleDismiss}
           className="flex-1 py-3 px-5 bg-[#1e293b] text-white rounded-xl text-sm font-semibold transition-colors hover:bg-[#334155]"
         >
-          Acknowledge & Dismiss
+          {t("alert.acknowledge")}
         </button>
         <button
           onClick={() => goToWeek(alert.weekNumber)}
           className="flex-1 py-3 px-5 bg-white border border-slate-200 text-slate-700 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 hover:bg-slate-50 transition-colors"
         >
-          View Week {alert.weekNumber} detail
+          {t("alert.viewWeek", { n: alert.weekNumber })}
           <ExternalLink size={14} />
         </button>
       </div>
 
       <p className="text-xs text-slate-400 text-center pb-2">
-        This forecast is based on projected data. Actual cash position may vary.
+        {t("alert.disclaimer")}
       </p>
     </div>
   );

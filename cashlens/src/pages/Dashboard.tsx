@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useQuery, useMutation } from "convex/react";
 import { api } from "../../convex/_generated/api";
 import { useNavigate } from "react-router-dom";
+import { useT } from "../i18n";
 import {
   ComposedChart,
   Bar,
@@ -49,6 +50,7 @@ function ScenarioTooltip({ active, payload, label, hasScenario }: { active?: boo
 }
 
 export default function Dashboard() {
+  const t = useT();
   const profile = useQuery(api.queries.getCompanyProfile);
   const weeks = useQuery(api.queries.getAllWeeks);
   const alert = useQuery(api.queries.getActiveAlert);
@@ -163,14 +165,14 @@ export default function Dashboard() {
             }`}
           >
             <GitBranch size={13} />
-            {hasAdjustments ? `Scenario (${adjustments.length})` : "Scenario"}
+            {hasAdjustments ? t("dashboard.scenarioActive", { n: adjustments.length }) : t("dashboard.scenario")}
           </button>
           <button
             onClick={() => setShowWizard(true)}
             className="flex items-center gap-1.5 px-3 py-2 bg-[#1e293b] text-white rounded-xl text-xs font-semibold flex-shrink-0"
           >
             <Upload size={13} />
-            Import
+            {t("dashboard.import")}
           </button>
           {profile?.hasRealData && !confirmClear && (
             <button
@@ -188,19 +190,19 @@ export default function Dashboard() {
       {confirmClear && (
         <div className="flex items-center gap-3 bg-red-50 border border-red-200 rounded-2xl p-4">
           <Trash2 size={16} className="text-red-400 flex-shrink-0" />
-          <p className="text-sm text-red-700 flex-1">Clear all imported transactions and reset to sample data?</p>
+          <p className="text-sm text-red-700 flex-1">{t("dashboard.clearData")}</p>
           <div className="flex gap-2 flex-shrink-0">
             <button
               onClick={() => setConfirmClear(false)}
               className="px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-800 transition-colors"
             >
-              Cancel
+              {t("common.cancel")}
             </button>
             <button
               onClick={async () => { await clearAllData(); setConfirmClear(false); }}
               className="px-3 py-1.5 text-xs font-semibold bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors"
             >
-              Clear data
+              {t("dashboard.clearConfirm")}
             </button>
           </div>
         </div>
@@ -214,9 +216,9 @@ export default function Dashboard() {
         >
           <AlertTriangle size={20} className="text-amber-500 flex-shrink-0 mt-0.5" />
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-semibold text-amber-900">Cash shortfall forecast in Week {alert.weekNumber}</p>
+            <p className="text-sm font-semibold text-amber-900">{t("dashboard.alertBannerTitle", { n: alert.weekNumber })}</p>
             <p className="text-xs text-amber-700 mt-0.5 leading-relaxed">
-              Projected balance drops to {formatSGD(alert.projectedBalance)} — below your {formatSGD(alert.threshold)} threshold
+              {t("dashboard.alertBannerSub", { amount: formatSGD(alert.projectedBalance), threshold: formatSGD(alert.threshold) })}
             </p>
           </div>
           <ArrowRight size={16} className="text-amber-500 flex-shrink-0 mt-1" />
@@ -231,8 +233,8 @@ export default function Dashboard() {
         >
           <TrendingDown size={20} className="text-slate-500 flex-shrink-0 mt-0.5" />
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-semibold text-slate-700">Cash dip forecast in Week {alert.weekNumber}</p>
-            <p className="text-xs text-slate-500 mt-0.5">Projected balance: {formatSGD(alert.projectedBalance)}</p>
+            <p className="text-sm font-semibold text-slate-700">{t("dashboard.cashDip", { n: alert.weekNumber })}</p>
+            <p className="text-xs text-slate-500 mt-0.5">{t("dashboard.projectedBalance", { amount: formatSGD(alert.projectedBalance) })}</p>
           </div>
           <ArrowRight size={16} className="text-slate-400 flex-shrink-0 mt-1" />
         </button>
@@ -241,29 +243,29 @@ export default function Dashboard() {
       {/* Balance cards */}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <BalanceCard
-          label="Current Balance"
+          label={t("dashboard.currentBalance")}
           value={formatSGDCompact(profile?.currentBalance ?? 0)}
-          sub="As of today"
+          sub={t("common.asOfToday")}
           color="text-slate-900"
         />
         <BalanceCard
-          label="Alert Threshold"
+          label={t("dashboard.alertThreshold")}
           value={formatSGDCompact(threshold)}
-          sub="Your minimum"
+          sub={t("common.yourMinimum")}
           color="text-amber-600"
         />
         {breachWeeks.length > 0 ? (
           <BalanceCard
-            label="Weeks at Risk"
-            value={`${breachWeeks.length} week${breachWeeks.length > 1 ? "s" : ""}`}
+            label={t("dashboard.weeksAtRisk")}
+            value={`${breachWeeks.length} ${t("common.week")}${breachWeeks.length > 1 ? "s" : ""}`}
             sub={breachWeeks.map((w) => w.name).join(", ")}
             color="text-red-600"
           />
         ) : (
           <BalanceCard
-            label="Forecast Status"
-            value="On Track"
-            sub="13-week horizon"
+            label={t("dashboard.forecastStatus")}
+            value={t("common.onTrack")}
+            sub={t("dashboard.13weekHorizon")}
             color="text-emerald-600"
           />
         )}
@@ -275,9 +277,9 @@ export default function Dashboard() {
               onClick={() => navigate("/facilities")}
               className="bg-[#1e293b] rounded-2xl p-4 text-left shadow-sm hover:bg-[#334155] transition-colors"
             >
-              <p className="text-xs font-medium text-white/50 uppercase tracking-widest mb-1">Total Liquidity</p>
+              <p className="text-xs font-medium text-white/50 uppercase tracking-widest mb-1">{t("dashboard.totalLiquidity")}</p>
               <p className="text-xl font-bold tabular-nums text-white">{formatSGDCompact(total)}</p>
-              <p className="text-xs text-sky-300 mt-1">{formatSGDCompact(avail)} credit available</p>
+              <p className="text-xs text-sky-300 mt-1">{formatSGDCompact(avail)} {t("dashboard.creditAvailable")}</p>
             </button>
           );
         })()}
@@ -287,25 +289,25 @@ export default function Dashboard() {
       <div className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h2 className="text-base font-semibold text-slate-900">13-Week Cash Position</h2>
+            <h2 className="text-base font-semibold text-slate-900">{t("dashboard.title")}</h2>
             <p className="text-xs text-slate-400 mt-0.5">
-              {hasAdjustments ? "Actual (bars) vs Scenario (line)" : "Projected closing balance per week"}
+              {hasAdjustments ? t("dashboard.subtitleScenario") : t("dashboard.subtitle")}
             </p>
           </div>
           <div className="flex items-center gap-3 text-xs text-slate-500 flex-wrap justify-end">
             {hasAdjustments && (
               <span className="flex items-center gap-1.5 text-violet-600 font-medium">
-                <span className="w-6 border-t-2 border-violet-500 border-dashed inline-block" /> Scenario
+                <span className="w-6 border-t-2 border-violet-500 border-dashed inline-block" /> {t("dashboard.scenarioLabel")}
               </span>
             )}
             <span className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-sm bg-blue-400 inline-block" /> OK
+              <span className="w-2.5 h-2.5 rounded-sm bg-blue-400 inline-block" /> {t("common.ok")}
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block" /> Near limit
+              <span className="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block" /> {t("common.nearLimit")}
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-sm bg-red-500 inline-block" /> Below threshold
+              <span className="w-2.5 h-2.5 rounded-sm bg-red-500 inline-block" /> {t("common.belowThreshold")}
             </span>
           </div>
         </div>
@@ -334,7 +336,7 @@ export default function Dashboard() {
                   stroke="#f59e0b"
                   strokeDasharray="4 4"
                   strokeWidth={1.5}
-                  label={{ value: "Threshold", position: "insideTopRight", fontSize: 10, fill: "#f59e0b" }}
+                  label={{ value: t("dashboard.thresholdLabel"), position: "insideTopRight", fontSize: 10, fill: "#f59e0b" }}
                 />
                 <Bar dataKey="balance" radius={[4, 4, 0, 0]} opacity={hasAdjustments ? 0.5 : 1}>
                   {chartData.map((entry, index) => (
@@ -369,7 +371,7 @@ export default function Dashboard() {
             onClick={() => setShowScenario(true)}
             className="w-full mt-3 py-2 text-xs font-medium text-violet-600 hover:text-violet-800 transition-colors"
           >
-            {adjustments.length} scenario adjustment{adjustments.length > 1 ? "s" : ""} active — tap to edit
+            {t("dashboard.scenarioActive", { n: adjustments.length })}
           </button>
         )}
       </div>
@@ -380,13 +382,13 @@ export default function Dashboard() {
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
               <Landmark size={14} className="text-slate-400" />
-              <h2 className="text-sm font-semibold text-slate-700">Credit Facilities</h2>
+              <h2 className="text-sm font-semibold text-slate-700">{t("dashboard.creditFacilities")}</h2>
             </div>
             <button
               onClick={() => navigate("/facilities")}
               className="text-xs text-[#1e293b] font-medium flex items-center gap-1"
             >
-              View all <ArrowRight size={12} />
+              {t("common.viewAll")} <ArrowRight size={12} />
             </button>
           </div>
           <div className="grid grid-cols-1 gap-2.5 md:grid-cols-3">
@@ -401,7 +403,7 @@ export default function Dashboard() {
                 >
                   <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-1 truncate">{f.name}</p>
                   <p className="text-base font-bold text-emerald-600 tabular-nums">{formatSGDCompact(available)}</p>
-                  <p className="text-[11px] text-slate-400 mt-0.5">available · {utilPct}% drawn</p>
+                  <p className="text-[11px] text-slate-400 mt-0.5">{t("common.available")} · {utilPct}% {t("common.drawn")}</p>
                   <div className="mt-2 h-1 bg-slate-100 rounded-full overflow-hidden">
                     <div
                       className={`h-full rounded-full ${utilPct >= 80 ? "bg-red-400" : utilPct >= 50 ? "bg-amber-400" : "bg-sky-400"}`}
