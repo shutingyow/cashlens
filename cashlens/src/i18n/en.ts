@@ -296,4 +296,10 @@ export const en = {
   "auth.tagline": "Cash flow forecasting for Singapore SMEs",
   "auth.signInTitle": "Sign in to CashLens",
   "auth.appName": "CashLens",
+  "auth.demoTitle": "Demo account",
+  "auth.demoEmail": "Email",
+  "auth.demoPassword": "Password",
+  "auth.demoCta": "Sign in with the demo account",
+  "auth.demoWorking": "Signing in…",
+  "auth.demoFailed": "Demo sign-in didn't complete. Use the email and password above.",
 } as const;

@@ -296,4 +296,10 @@ export const zh = {
   "auth.tagline": "为新加坡中小企业提供现金流预测",
   "auth.signInTitle": "登录 CashLens",
   "auth.appName": "CashLens",
+  "auth.demoTitle": "演示账户",
+  "auth.demoEmail": "邮箱",
+  "auth.demoPassword": "密码",
+  "auth.demoCta": "使用演示账户登录",
+  "auth.demoWorking": "正在登录…",
+  "auth.demoFailed": "演示账户登录未完成。请使用上方的邮箱和密码。",
 } as const;

@@ -20,6 +20,7 @@ export const seedData = mutation({
       currentBalance: 180000,
       alertThreshold: 80000,
       currency: "SGD",
+      hasRealData: true,
     });
 
     // 13 weeks of cash flow data

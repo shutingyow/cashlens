@@ -14,6 +14,15 @@ Developed with a beauty-industry SME.
 ## Stack
 React, TypeScript, Vite, Recharts, Convex, Clerk
 
+## Demo login
+
+https://cashlens-peach.vercel.app
+
+- Email: `demo+clerk_test@cashlens.app`
+- Password: `Cashlens-demo`
+
+The sign-in page has a button for this account. It is a shared demo login. The `+clerk_test` address is a Clerk test email, so it does not need a real inbox.
+
 ## Run locally
     cd cashlens
     npm install
