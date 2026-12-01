@@ -17,7 +17,14 @@ if (!clerkPublishableKey) {
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <LanguageProvider>
-      <ClerkProvider publishableKey={clerkPublishableKey}>
+      <ClerkProvider
+        publishableKey={clerkPublishableKey}
+        appearance={{
+          layout: {
+            unsafe_disableDevelopmentModeWarnings: true,
+          },
+        }}
+      >
         <ConvexProviderWithClerk client={convex} useAuth={useAuth}>
           <App />
         </ConvexProviderWithClerk>

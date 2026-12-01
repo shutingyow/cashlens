@@ -7,7 +7,7 @@ Date,Transaction Reference,Description,Withdrawal (SGD),Deposit (SGD)
 10/06/2025,CR-20250610-001,Payment received - Straits Semiconductor Inv SS-2024-0261 (partial),,9500.00
 11/06/2025,CR-20250611-001,Payment received - Beacon Technology Inv BT-2024-0488 (partial),,6500.00
 12/06/2025,PO-20250612-001,EastGate Components Inv EG-1188,8500.00,
-13/06/2025,LOAN-20250613-001,UOB Term Loan repayment Jun 2025,6800.00,
+13/06/2025,LOAN-20250613-001,Term loan repayment Jun 2025,6800.00,
 13/06/2025,PO-20250613-002,Business insurance + admin fees Jun 2025,3200.00,
 17/06/2025,CR-20250617-001,Payment received - Horizon Tech Group Inv HT-2024-0318 (partial),,7000.00
 18/06/2025,TT-20250618-001,Outward TT - KL Components Sdn Bhd Inv KLC-0124,28000.00,
@@ -18,13 +18,13 @@ Date,Transaction Reference,Description,Withdrawal (SGD),Deposit (SGD)
 26/06/2025,PO-20250626-001,Alpha Wiring Co Inv AW-538,9000.00,
 01/07/2025,CR-20250701-001,Payment received - Pacific Components Pte Ltd Inv PC-2024-0447 (part payment),,8000.00
 02/07/2025,GIRO-20250702-001,Payroll Jul 2025 - 18 staff,45000.00,
-04/07/2025,LOAN-20250704-001,UOB Term Loan repayment Jul 2025,6800.00,
+04/07/2025,LOAN-20250704-001,Term loan repayment Jul 2025,6800.00,
 04/07/2025,PO-20250704-001,Business insurance + admin fees Jul 2025,3200.00,
 08/07/2025,CR-20250708-001,Payment received - Metro Systems Pte Ltd Inv MS-2024-0541 (partial),,7500.00
 09/07/2025,PO-20250709-001,Office rent + utilities Jul 2025,8500.00,
 10/07/2025,PO-20250710-001,Omega Electronic Parts Inv OE-0298,6000.00,
 15/07/2025,CR-20250715-001,Payment received - Pinnacle Electronics Inv PE-2024-0758 (partial),,9000.00
-18/07/2025,LOAN-20250718-001,UOB Term Loan repayment Jul 2025 (2nd),6800.00,
+18/07/2025,LOAN-20250718-001,Term loan repayment Jul 2025 (2nd),6800.00,
 18/07/2025,PO-20250718-001,Business insurance + admin fees Jul 2025 (2nd),3200.00,
 22/07/2025,CR-20250722-001,Payment received - Apex Electronics Pte Ltd overdue Inv AE-2024-0742,,14000.00
 24/07/2025,PO-20250724-001,Nanyang Electrical Supplies Inv NE-0908,7000.00,
@@ -33,19 +33,19 @@ Date,Transaction Reference,Description,Withdrawal (SGD),Deposit (SGD)
 29/07/2025,CR-20250729-002,Payment received - Straits Semiconductor overdue Inv SS-2024-0234,,16000.00
 31/07/2025,GIRO-20250731-001,Payroll Aug 2025 - 18 staff,45000.00,
 01/08/2025,PO-20250801-001,SG Parts Supply Inv SP-2025-538,8500.00,
-01/08/2025,LOAN-20250801-001,UOB Term Loan repayment Aug 2025,6800.00,
+01/08/2025,LOAN-20250801-001,Term loan repayment Aug 2025,6800.00,
 01/08/2025,PO-20250801-002,Business insurance + admin fees Aug 2025,3200.00,
 05/08/2025,CR-20250805-001,Payment received - Beacon Technology Inv BT-2024-0555 (partial),,15000.00
 06/08/2025,CR-20250806-001,Payment received - Pacific Components Pte Ltd overdue Inv PC-2024-0389,,12000.00
 08/08/2025,PO-20250808-001,Office rent + utilities Aug 2025,8000.00,
 12/08/2025,CR-20250812-001,Payment received - Horizon Tech Group overdue Inv HT-2024-0289,,22000.00
 14/08/2025,PO-20250814-001,EastGate Components Inv EG-1254,7500.00,
-15/08/2025,LOAN-20250815-001,UOB Term Loan repayment Aug 2025 (2nd),6800.00,
+15/08/2025,LOAN-20250815-001,Term loan repayment Aug 2025 (2nd),6800.00,
 15/08/2025,PO-20250815-002,Business insurance + admin fees Aug 2025 (2nd),3200.00,
 19/08/2025,CR-20250819-001,Payment received - Pinnacle Electronics partial recovery Inv PE-2024-0798,,20000.00
 21/08/2025,PO-20250821-001,Office rent + utilities Aug 2025 (2nd cycle),8500.00,
 22/08/2025,PO-20250822-001,SG Parts Supply Inv SP-2025-589,8500.00,
 26/08/2025,CR-20250826-001,Payment received - Pacific Components Pte Ltd Inv PC-2024-0478 (partial),,14000.00
 28/08/2025,GIRO-20250828-001,Payroll Sep 2025 - 18 staff,45000.00,
-29/08/2025,LOAN-20250829-001,UOB Term Loan repayment Sep 2025,6800.00,
+29/08/2025,LOAN-20250829-001,Term loan repayment Sep 2025,6800.00,
 29/08/2025,PO-20250829-001,Business insurance + admin fees Sep 2025,3200.00,

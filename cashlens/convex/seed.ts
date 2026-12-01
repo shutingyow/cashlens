@@ -78,7 +78,7 @@ export const seedData = mutation({
           { description: "Export receipt — DataTech Vietnam Co.", amount: 24000, type: "inflow" as const, category: "Overseas Customer Receipts", isCrossBorder: true, counterparty: "DataTech Vietnam Co." },
           { description: "Local supplier — EastGate Components", amount: 9500, type: "outflow" as const, category: "Local Supplier Payments", isCrossBorder: false, counterparty: "EastGate Components" },
           { description: "Business insurance & admin", amount: 3200, type: "outflow" as const, category: "Rent & Overheads", isCrossBorder: false },
-          { description: "Term loan repayment — UOB", amount: 6800, type: "outflow" as const, category: "Loan Repayments", isCrossBorder: false },
+          { description: "Term loan repayment", amount: 6800, type: "outflow" as const, category: "Loan Repayments", isCrossBorder: false },
         ],
       },
       // Week 3
@@ -147,7 +147,7 @@ export const seedData = mutation({
           { description: "Local supplier — Alpha Wiring Co.", amount: 8000, type: "outflow" as const, category: "Local Supplier Payments", isCrossBorder: false, counterparty: "Alpha Wiring Co." },
           { description: "Monthly payroll — 18 staff", amount: 45000, type: "outflow" as const, category: "Payroll", isCrossBorder: false },
           { description: "Business insurance & admin", amount: 3200, type: "outflow" as const, category: "Rent & Overheads", isCrossBorder: false },
-          { description: "Term loan repayment — UOB", amount: 6800, type: "outflow" as const, category: "Loan Repayments", isCrossBorder: false },
+          { description: "Term loan repayment", amount: 6800, type: "outflow" as const, category: "Loan Repayments", isCrossBorder: false },
         ],
       },
       // Week 6 — first China supplier payment
@@ -194,7 +194,7 @@ export const seedData = mutation({
           { description: "Local supplier — EastGate Components", amount: 4000, type: "outflow" as const, category: "Local Supplier Payments", isCrossBorder: false, counterparty: "EastGate Components" },
           { description: "Overseas supplier — Shenzhen Micro Components Co. (China) — Instalment 2 of 2", amount: 47000, type: "outflow" as const, category: "Overseas Supplier Payments", isCrossBorder: true, counterparty: "Shenzhen Micro Components Co." },
           { description: "Business insurance & admin", amount: 3200, type: "outflow" as const, category: "Rent & Overheads", isCrossBorder: false },
-          { description: "Term loan repayment — UOB", amount: 6800, type: "outflow" as const, category: "Loan Repayments", isCrossBorder: false },
+          { description: "Term loan repayment", amount: 6800, type: "outflow" as const, category: "Loan Repayments", isCrossBorder: false },
         ],
       },
       // Week 8 — tight, small inflows
@@ -241,7 +241,7 @@ export const seedData = mutation({
           { description: "Local supplier — SG Parts Supply", amount: 9000, type: "outflow" as const, category: "Local Supplier Payments", isCrossBorder: false, counterparty: "SG Parts Supply" },
           { description: "Monthly payroll — 18 staff", amount: 45000, type: "outflow" as const, category: "Payroll", isCrossBorder: false },
           { description: "Business insurance & admin", amount: 3200, type: "outflow" as const, category: "Rent & Overheads", isCrossBorder: false },
-          { description: "Term loan repayment — UOB", amount: 6800, type: "outflow" as const, category: "Loan Repayments", isCrossBorder: false },
+          { description: "Term loan repayment", amount: 6800, type: "outflow" as const, category: "Loan Repayments", isCrossBorder: false },
         ],
       },
       // Week 10
@@ -287,7 +287,7 @@ export const seedData = mutation({
           { description: "Export receipt — Kuala Lumpur Electronics Bhd", amount: 18000, type: "inflow" as const, category: "Overseas Customer Receipts", isCrossBorder: true, counterparty: "KL Electronics Bhd" },
           { description: "Local supplier — Omega Electronic Parts", amount: 8500, type: "outflow" as const, category: "Local Supplier Payments", isCrossBorder: false, counterparty: "Omega Electronic Parts" },
           { description: "Business insurance & admin", amount: 3200, type: "outflow" as const, category: "Rent & Overheads", isCrossBorder: false },
-          { description: "Term loan repayment — UOB", amount: 6800, type: "outflow" as const, category: "Loan Repayments", isCrossBorder: false },
+          { description: "Term loan repayment", amount: 6800, type: "outflow" as const, category: "Loan Repayments", isCrossBorder: false },
         ],
       },
       // Week 12
@@ -333,7 +333,7 @@ export const seedData = mutation({
           { description: "Local supplier — SG Parts Supply", amount: 6500, type: "outflow" as const, category: "Local Supplier Payments", isCrossBorder: false, counterparty: "SG Parts Supply" },
           { description: "Monthly payroll — 18 staff", amount: 45000, type: "outflow" as const, category: "Payroll", isCrossBorder: false },
           { description: "Business insurance & admin", amount: 3200, type: "outflow" as const, category: "Rent & Overheads", isCrossBorder: false },
-          { description: "Term loan repayment — UOB", amount: 6800, type: "outflow" as const, category: "Loan Repayments", isCrossBorder: false },
+          { description: "Term loan repayment", amount: 6800, type: "outflow" as const, category: "Loan Repayments", isCrossBorder: false },
         ],
       },
     ];
@@ -371,7 +371,7 @@ export const seedData = mutation({
     for (const f of existingFacilities) await ctx.db.delete(f._id);
 
     await ctx.db.insert("creditFacilities", {
-      name: "UOB Current Account Overdraft",
+      name: "Current account overdraft",
       facilityType: "overdraft",
       currency: "SGD",
       limitAmount: 150000,
@@ -385,7 +385,7 @@ export const seedData = mutation({
     });
 
     await ctx.db.insert("creditFacilities", {
-      name: "UOB Trade Finance — Import LC/DA",
+      name: "Trade finance — import LC/DA",
       facilityType: "trade_finance",
       currency: "SGD",
       limitAmount: 300000,
@@ -399,7 +399,7 @@ export const seedData = mutation({
     });
 
     await ctx.db.insert("creditFacilities", {
-      name: "UOB Invoice Financing — Receivables",
+      name: "Invoice financing — receivables",
       facilityType: "invoice_financing",
       currency: "SGD",
       limitAmount: 200000,
