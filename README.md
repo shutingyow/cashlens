@@ -10,6 +10,7 @@ Developed with a beauty-industry SME.
 - **Inflow/outflow breakdown:** receipts, supplier payments, payroll and overheads, with
   cross-border flows shown separately
 - **Shortfall alerts:** what's driving the dip, and a recommended action
+- **AI Invoice Scanning and Parsing:** upload invoices and transactions, AI will parse the details
 
 <img width="1081" height="781" alt="Screenshot 2026-12-02 at 2 13 46 PM" src="https://github.com/user-attachments/assets/7c570f8a-21d9-4315-b273-66218cc712de" />
 <img width="482" height="706" alt="Screenshot 2026-12-02 at 2 14 08 PM" src="https://github.com/user-attachments/assets/0fc12f33-7fd3-45bb-9400-1ce7d34d0966" />
