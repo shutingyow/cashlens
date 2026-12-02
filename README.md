@@ -13,8 +13,6 @@ Developed with a beauty-industry SME.
 
 <img width="1081" height="781" alt="Screenshot 2026-12-02 at 2 13 46 PM" src="https://github.com/user-attachments/assets/7c570f8a-21d9-4315-b273-66218cc712de" />
 <img width="482" height="706" alt="Screenshot 2026-12-02 at 2 14 08 PM" src="https://github.com/user-attachments/assets/0fc12f33-7fd3-45bb-9400-1ce7d34d0966" />
-<img width="442" height="770" alt="Screenshot 2026-12-02 at 2 14 27 PM" src="https://github.com/user-attachments/assets/bfe40744-5475-4532-bbb3-5cf171be98ec" />
-<img width="1082" height="780" alt="Screenshot 2026-12-02 at 2 14 40 PM" src="https://github.com/user-attachments/assets/bba1d8fa-56dc-4dee-924b-b1719d0c6569" />
 
 
 ## Stack
